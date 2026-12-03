@@ -6,17 +6,17 @@
 <!-- 25/10/2026 (segurança): o GitHub Pages não deixa configurar cabeçalhos, então a regra de conteúdo vai aqui.
      Só carrega: scripts do próprio site e do cdnjs, estilos e fontes do próprio site, imagens do site (img/ e SVG embutido).
      Ao incluir algo de outro endereço (vídeo, mapa, contador de visitas), acrescentar o endereço na regra certa. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-sT5gO9rgmyQfXd/3c4P9DT/TMQgi/+9FP1UEESh8FPg=' 'sha256-kxt5HXpvy7yaMV6LEiWKhDzb4CSCjXBAQkrALxgWuoY=' 'sha256-siPcLIe5mjA+zhh0NoY6q3JXUG5b3TALK3yDdseIhDU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-6pSUG3oxODFhsJ7PlJUe92jPo54bCApo2JQ3fDEX7Co=' 'sha256-kxt5HXpvy7yaMV6LEiWKhDzb4CSCjXBAQkrALxgWuoY=' 'sha256-siPcLIe5mjA+zhh0NoY6q3JXUG5b3TALK3yDdseIhDU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>DM Natação — Sistema de Atletas</title>
+<title>DM Natação | Escola de natação em Palmas (TO)</title>
 <!-- 18/11/2026 (item c, domínio): endereço oficial e etiquetas de compartilhamento (Google, WhatsApp). Só texto, sem script: a CSP não muda. -->
 <link rel="canonical" href="https://dmnatacao.com.br/">
-<meta name="description" content="Atletas, resultados e recordes oficiais da equipe DM Natação, de Palmas (TO), com dados dos boletins oficiais das competições.">
+<meta name="description" content="Aulas de natação em Palmas (TO), do iniciante ao avançado, com os professores Diego e Daniel Meza. Horários, contato, atletas e resultados da DM Natação.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dmnatacao.com.br/">
 <meta property="og:site_name" content="DM Natação">
 <meta property="og:title" content="DM Natação">
-<meta property="og:description" content="Atletas, resultados e recordes oficiais da equipe DM Natação, de Palmas (TO), com dados dos boletins oficiais das competições.">
+<meta property="og:description" content="Aulas de natação em Palmas (TO), do iniciante ao avançado, com os professores Diego e Daniel Meza. Horários, contato, atletas e resultados da DM Natação.">
 <meta property="og:locale" content="pt_BR">
 <!-- 24/11/2026: miniatura do link (WhatsApp, X, Telegram). Imagem só com logo e texto, sem foto. Só texto no head: a CSP não muda. -->
 <meta property="og:image" content="https://dmnatacao.com.br/img/og-dm-natacao.jpg">
@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="Logo da DM Natação em branco sobre fundo azul, com o texto: equipe de natação de Palmas, Tocantins. Atletas, resultados e recordes da equipe.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DM Natação">
-<meta name="twitter:description" content="Atletas, resultados e recordes oficiais da equipe DM Natação, de Palmas (TO), com dados dos boletins oficiais das competições.">
+<meta name="twitter:description" content="Aulas de natação em Palmas (TO), do iniciante ao avançado, com os professores Diego e Daniel Meza. Horários, contato, atletas e resultados da DM Natação.">
 <meta name="twitter:image" content="https://dmnatacao.com.br/img/og-dm-natacao.jpg">
 <!-- 25/10/2026 (item 4, velocidade): a Jost (única fonte do site, licença livre OFL) fica no próprio site em fonts/.
      Antes vinha do Google Fonts junto com Bodoni Moda, Manrope e Inter (não usadas): 2 servidores a menos e o IP do visitante não vai ao Google.
@@ -325,6 +325,37 @@ html[data-theme="dark"] .kpi .n{color:var(--turq);}
   font-size:13.5px;font-weight:700;}
 .cbtn.wa{background:#25D366;color:#04210F;}
 .cbtn.ig{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);}
+.contato-stack .prof-box{display:block;}
+.prof-aulas > p{margin:0;color:#CFE0EA;font-size:13.5px;}
+.prof-sec{margin-top:24px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);}
+.prof-sec > h3{margin:0 0 16px;}
+.prof-aulas h3,.prof-sec > h3{text-wrap:balance;}
+.prof-aulas > p,.prof li span,.prof-points li span{text-wrap:pretty;}
+.prof-aulas > p{max-width:62ch;margin-bottom:0;}
+.prof-points b{color:#fff;}
+.prof-grid{display:grid;grid-template-columns:1fr 1fr;}
+.prof{display:flex;flex-direction:column;gap:12px;min-width:0;}
+.prof + .prof{border-left:1px solid rgba(255,255,255,.18);margin-left:28px;padding-left:28px;}
+.prof h4{margin:0;font-size:17px;font-weight:800;color:#fff;}
+.prof ul,.prof-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;color:#CFE0EA;font-size:13.5px;line-height:1.4;}
+.prof li,.prof-points li{display:flex;gap:8px;align-items:flex-start;}
+.prof .pi,.prof-points .pi{flex:none;width:1.5em;text-align:center;}
+.prof b{color:#fff;}
+.prof > ul{flex:1 1 auto;}
+.prof-role{display:block;margin-top:2px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--turq);}
+.prof > p{margin:0;color:#CFE0EA;font-size:13.5px;line-height:1.45;}
+.prof-points{margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;}
+@media(max-width:720px){.prof-points{grid-template-columns:1fr;}}
+.prof-cv{align-self:flex-start;font-size:13px;font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.45);}
+.prof-cv:hover,.prof-cv:focus-visible{text-decoration-color:var(--turq);}
+.prof .contact-btns{margin-top:auto;padding-top:6px;}
+.prof .cbtn{flex:1 1 auto;justify-content:center;}
+@media(max-width:720px){
+  .prof-grid{grid-template-columns:1fr;}
+  .prof + .prof{border-left:0;margin:22px 0 0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.18);}
+}
+.cbtn.go{background:var(--turq);color:var(--navy);}
+.contact-box .pin-svg{vertical-align:-2px;color:var(--turq);}
 .schedule-wrap{display:block;margin-top:16px;}
 .treino{font-size:9px;background:var(--turq-dark);color:#fff;padding:1px 6px;border-radius:5px;font-weight:800;white-space:nowrap;}
 .novo{font-size:9px;background:#F79A1E;color:#3a1e00;padding:1px 6px;border-radius:5px;font-weight:800;}
@@ -2007,6 +2038,7 @@ function medalRow(m){
 const YT_URL = 'https://www.youtube.com/@Diegonata%C3%A7%C3%A3o';
 function ytIcon(){ return '<svg class="yt-svg" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="vertical-align:-3px"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="currentColor"/><path d="M10 8.8v6.4l5.4-3.2z" fill="#fff"/></svg>'; }
 function igIcon(){ return '<svg class="ig-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-3px"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>'; }
+function waIcon(){ return '<svg class="wa-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-3px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>'; }
 /* Destaques DM (14/11/2026): top 5 por sexo em cada prova; piscina e águas abertas (1250, 1500, 2500, 8000) */
 let DEST_HL = [];
 function destaquesProvas(){
@@ -2141,7 +2173,7 @@ function viewHome(){
               <li>📘 Curso de Metodologia da Natação — Tiago Martins</li>
               <li>🤹 Curso de Recreação</li>
               <li>⛑️ Curso de Primeiros Socorros</li>
-              <li>🚩 <b>Árbitro Nacional</b> de Natação e Águas Abertas</li>
+              <li>🚩 <b>Árbitro Nacional</b> de Natação em Águas Abertas</li>
             </ul>
             <button class="team-cv-btn staffduo-cv-btn" data-cv="daniel">Ver currículo completo →</button>
           </div>
@@ -2451,7 +2483,7 @@ function viewEquipe(){
         <img class="su-daniel" src="${window.__IMG_DANIEL_EQUIPE__}" alt="Daniel Meza, da equipe técnica, sorrindo à beira da piscina" loading="lazy">
       </div>
       <div class="su-body">
-        <p class="bio-text"><span class="bio-col">À frente da DM Natação em Palmas-TO estão os irmãos Diego e Daniel. Diego é fundador da equipe, treinador e atleta competidor, com uma sólida trajetória na natação e vasta experiência em treinamentos e competições. Com mais de 19 anos envolvido com a natação, é recordista estadual em mais de 10 provas e já representou a Seleção Tocantinense.</span> <span class="bio-col">Daniel é treinador, atleta e árbitro nacional de Natação e Águas Abertas, atuando no desenvolvimento técnico dos nadadores e na formação esportiva da equipe. Com experiência no ensino de alunos de todas as idades e níveis, ambos conduzem os treinamentos com dedicação, paciência e paixão pela natação, acompanhando de perto a evolução de cada atleta dentro e fora das competições.</span></p>
+        <p class="bio-text"><span class="bio-col">À frente da DM Natação em Palmas-TO estão os irmãos Diego e Daniel. Diego é fundador da equipe, treinador e atleta competidor, com uma sólida trajetória na natação e vasta experiência em treinamentos e competições. Com mais de 19 anos envolvido com a natação, é recordista estadual em mais de 10 provas e já representou a Seleção Tocantinense.</span> <span class="bio-col">Daniel é treinador, atleta e árbitro nacional de Natação em Águas Abertas, atuando no desenvolvimento técnico dos nadadores e na formação esportiva da equipe. Com experiência no ensino de alunos de todas as idades e níveis, ambos conduzem os treinamentos com dedicação, paciência e paixão pela natação, acompanhando de perto a evolução de cada atleta dentro e fora das competições.</span></p>
       </div>
     </div>
 
@@ -2472,7 +2504,7 @@ function viewEquipe(){
         <div class="team-role">Professor · Árbitro Nacional</div>
         <h3 class="team-name">Daniel Meza</h3>
         <ul class="team-stats">
-          <li>🚩 <b>Árbitro Nacional</b> de Natação</li>
+          <li>🚩 <b>Árbitro Nacional</b> de Natação em Águas Abertas</li>
           <li>🏊 Professor de Natação</li>
           <li>📘 Metodologia da Natação</li>
           <li>⛑️ Primeiros Socorros</li>
@@ -2549,7 +2581,7 @@ function viewEquipe(){
     <div class="contact-box" style="margin-top:32px;">
       <div><h3>Agende sua aula experimental</h3><p>Vagas limitadas. Do iniciante ao avançado — venha treinar com a gente em Palmas-TO.</p></div>
       <div class="contact-btns">
-        <a class="cbtn wa" href="https://wa.me/5563985114884" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="cbtn wa" href="https://wa.me/5563984605895" target="_blank" rel="noopener">💬 WhatsApp</a>
         <a class="cbtn ig" href="https://www.instagram.com/dmnatacao/" target="_blank" rel="noopener">📷 @dmnatacao</a>
       </div>
     </div>
@@ -2589,7 +2621,7 @@ const CV_DATA = {
         'Professor de natação',
         'Curso de Metodologia da Natação — Tiago Martins',
         'Saindo da Borda (Jota Campos) — Brasília/DF',
-        'Árbitro de piscina e Árbitro Nacional de Águas Abertas',
+        'Árbitro de piscina e Árbitro Nacional de Natação em Águas Abertas',
         'Curso de Primeiros Socorros',
       ]},
     ]
@@ -2599,7 +2631,7 @@ const CV_DATA = {
     secoes: [
       { titulo: 'Atuação', itens: [
         'Professor de natação',
-        'Árbitro Nacional de Natação e Águas Abertas',
+        'Árbitro Nacional de Natação em Águas Abertas',
         'Atleta',
         'Atua no desenvolvimento técnico da equipe',
       ]},
@@ -3907,15 +3939,64 @@ function viewContato(){
   <div class="wrap">
     <div class="pagehead"><h1>Contato</h1><p>Fale com a equipe DM Natação.</p></div>
     <div class="contato-stack">
+      <div class="contact-box prof-box">
+        <div class="prof-aulas">
+          <h3>Aulas de natação em Palmas-TO</h3>
+          <p>Da primeira braçada ao aperfeiçoamento da técnica, com orientação profissional.</p>
+          <ul class="prof-points">
+            <li><span class="pi" aria-hidden="true">📘</span><span><b>Ensino com metodologia:</b> aulas planejadas de acordo com o nível de cada aluno.</span></li>
+            <li><span class="pi" aria-hidden="true">👥</span><span><b>Para todas as idades:</b> atendemos crianças, adolescentes e adultos, com os cuidados que cada fase exige.</span></li>
+            <li><span class="pi" aria-hidden="true">🤝</span><span><b>Professores experientes:</b> acompanhamento técnico e atenção em cada etapa do aprendizado.</span></li>
+            <li><span class="pi" aria-hidden="true">🏡</span><span><b>Mais comodidade para você:</b> também atendemos em condomínios e residências, com horários a combinar.</span></li>
+          </ul>
+        </div>
+        <div class="prof-sec">
+          <h3>Conheça os professores e treinadores</h3>
+          <div class="prof-grid">
+            <div class="prof">
+              <div>
+                <h4>Diego Meza</h4>
+                <span class="prof-role">Professor e treinador · Fundador</span>
+              </div>
+              <ul>
+                <li><span class="pi" aria-hidden="true">🏆</span><span>Atleta competidor: compete pela equipe e acompanha os atletas nas competições</span></li>
+                <li><span class="pi" aria-hidden="true">🏊</span><span>Mais de 19 anos envolvido com a natação</span></li>
+                <li><span class="pi" aria-hidden="true">📅</span><span>Mais de 8 anos como instrutor</span></li>
+              </ul>
+              <a class="prof-cv" href="#/equipe">Sobre o Diego →</a>
+              <div class="contact-btns">
+                <a class="cbtn wa" href="https://wa.me/5563984605895" target="_blank" rel="noopener">${waIcon()} Fale com o Diego</a>
+                <a class="cbtn ig" href="https://www.instagram.com/diegoemeza1/" target="_blank" rel="noopener">${igIcon()} @diegoemeza1</a>
+              </div>
+            </div>
+            <div class="prof">
+              <div>
+                <h4>Daniel Meza</h4>
+                <span class="prof-role">Professor e treinador</span>
+              </div>
+              <ul>
+                <li><span class="pi" aria-hidden="true">🏅</span><span>Suporte e acompanhamento aos atletas nas competições: tempos, orientação e organização de cada prova.</span></li>
+                <li><span class="pi" aria-hidden="true">🚩</span><span>Árbitro Nacional de Natação em Águas Abertas</span></li>
+                <li><span class="pi" aria-hidden="true">📘</span><span>Conhecimento em Metodologia da Natação</span></li>
+              </ul>
+              <a class="prof-cv" href="#/equipe">Sobre o Daniel →</a>
+              <div class="contact-btns">
+                <a class="cbtn wa" href="https://wa.me/5563985114884" target="_blank" rel="noopener">${waIcon()} Fale com o Daniel</a>
+                <a class="cbtn ig" href="https://www.instagram.com/danielmezahp/" target="_blank" rel="noopener">${igIcon()} @danielmezahp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="contact-box">
         <div class="contact-box-text">
-          <h3>Professor Diego Meza</h3>
-          <p>${medIco('ouro')} Campeão Nacional 🇻🇪 · <b>Campeão Norte-Nordeste 🇧🇷 (100m Livre · 2019)</b> · Campeão Norte e Centro-Oeste 🇧🇷 · 🏆 Recordista estadual (Tocantins) · Nº34 do Brasil — 50m Borboleta</p>
-          <p style="margin-top:8px;">🛟 Guarda-vidas · Aulas de natação em Palmas-TO, do iniciante ao avançado.</p>
+          <h3>Onde fica</h3>
+          <p><svg class="pin-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg> Quartel do Comando Geral da PM-TO</p>
+          <p style="margin-top:4px;">Q. 304 Sul, Av. LO 5, Plano Diretor Sul<br>Palmas-TO · CEP 77011-900</p>
         </div>
         <div class="contact-btns">
-          <a class="cbtn wa" href="https://wa.me/5563985114884" target="_blank" rel="noopener">💬 Falar no WhatsApp</a>
-          <a class="cbtn ig" href="https://www.instagram.com/diegoemeza1/" target="_blank" rel="noopener">${igIcon()} @diegoemeza1</a>
+          <a class="cbtn go" href="https://www.google.com/maps/dir/?api=1&destination=Quartel+do+Comando+Geral+da+PM-TO%2C+Q.+304+Sul%2C+Av.+LO+5%2C+Plano+Diretor+Sul%2C+Palmas+-+TO%2C+77011-900" target="_blank" rel="noopener">Como chegar</a>
+          <a class="cbtn ig" href="https://www.google.com/maps/search/?api=1&query=Quartel+do+Comando+Geral+da+PM-TO%2C+Q.+304+Sul%2C+Av.+LO+5%2C+Plano+Diretor+Sul%2C+Palmas+-+TO%2C+77011-900" target="_blank" rel="noopener">Ver no Google Maps</a>
         </div>
       </div>
       <div class="schedule-wrap" id="schedule-contato"></div>
@@ -3931,10 +4012,10 @@ function viewContato(){
    mudar a seção 6 ("não mede visitas") e o doc juntos. */
 route('/privacidade', viewPrivacidade);
 const PRIV_VIGOR = '16/11/2026';
-const PRIV_WA = 'https://wa.me/5563985114884?text=' + encodeURIComponent('Olá! Quero falar sobre a Política de Privacidade do site da DM Natação.');
+const PRIV_WA = 'https://wa.me/5563984605895?text=' + encodeURIComponent('Olá! Quero falar sobre a Política de Privacidade do site da DM Natação.');
 const PRIV_SECOES = [
   ['Quem somos', `
-    <p>A DM Natação é uma equipe de natação de Palmas/TO, coordenada pelo professor Diego Meza, e responde pelos dados pessoais deste site. Contato: <a href="${PRIV_WA}" target="_blank" rel="noopener">WhatsApp (63) 98511-4884</a>.</p>`],
+    <p>A DM Natação é uma equipe de natação de Palmas/TO, coordenada pelo professor Diego Meza, e responde pelos dados pessoais deste site. Contato: <a href="${PRIV_WA}" target="_blank" rel="noopener">WhatsApp (63) 98460-5895</a>.</p>`],
   ['Que dados aparecem', `
     <ul>
       <li><b>Atletas:</b> nome (de 12 a 17 anos, nome completo; de menores de 12 anos, só o primeiro nome e a inicial do sobrenome), sexo, categoria e resultados de competições (prova, tempo, colocação, data, cidade e competição), com as medalhas, recordes e ranking calculados a partir deles. O ano de nascimento aparece só para atletas maiores de idade.</li>
@@ -3958,7 +4039,7 @@ const PRIV_SECOES = [
     <p>Os links para WhatsApp, Instagram e YouTube levam a sites de terceiros, com políticas próprias.</p>`],
   ['Seus direitos', `
     <p>O atleta, ou um dos pais ou responsável se ele for menor, pode pedir para saber quais dados aparecem, corrigir dados errados, retirar os dados do site ou retirar uma autorização que tenha dado.</p>
-    <p>Peça pelo <a href="${PRIV_WA}" target="_blank" rel="noopener">WhatsApp (63) 98511-4884</a>, com o nome do atleta. Podemos pedir uma confirmação simples de quem pede, para proteger o atleta. <b>Respondemos em até 15 dias.</b> Você também pode procurar a Autoridade Nacional de Proteção de Dados (ANPD), em <a href="https://www.gov.br/anpd" target="_blank" rel="noopener">gov.br/anpd</a>.</p>`],
+    <p>Peça pelo <a href="${PRIV_WA}" target="_blank" rel="noopener">WhatsApp (63) 98460-5895</a>, com o nome do atleta. Podemos pedir uma confirmação simples de quem pede, para proteger o atleta. <b>Respondemos em até 15 dias.</b> Você também pode procurar a Autoridade Nacional de Proteção de Dados (ANPD), em <a href="https://www.gov.br/anpd" target="_blank" rel="noopener">gov.br/anpd</a>.</p>`],
   ['Segurança e mudanças', `
     <p>O site usa conexão segura (HTTPS) e só a equipe responsável altera o conteúdo. Esta política pode ser atualizada; a data da versão em vigor fica no topo da página.</p>`]
 ];
