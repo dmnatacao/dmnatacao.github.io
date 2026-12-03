@@ -6,7 +6,7 @@
 <!-- 25/10/2026 (segurança): o GitHub Pages não deixa configurar cabeçalhos, então a regra de conteúdo vai aqui.
      Só carrega: scripts do próprio site e do cdnjs, estilos e fontes do próprio site, imagens do site (img/ e SVG embutido).
      Ao incluir algo de outro endereço (vídeo, mapa, contador de visitas), acrescentar o endereço na regra certa. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-q0xx3IPRlXodTj2QyaGn2XdCg9h2pafggBZxdsrF8Og=' 'sha256-kxt5HXpvy7yaMV6LEiWKhDzb4CSCjXBAQkrALxgWuoY=' 'sha256-siPcLIe5mjA+zhh0NoY6q3JXUG5b3TALK3yDdseIhDU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-DXO4NYgv6xpKW+3DDZNgKO2Lanpsc1RWYPEyKsdlB8s=' 'sha256-kxt5HXpvy7yaMV6LEiWKhDzb4CSCjXBAQkrALxgWuoY=' 'sha256-siPcLIe5mjA+zhh0NoY6q3JXUG5b3TALK3yDdseIhDU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DM Natação | Escola de natação em Palmas (TO)</title>
 <!-- 18/11/2026 (item c, domínio): endereço oficial e etiquetas de compartilhamento (Google, WhatsApp). Só texto, sem script: a CSP não muda. -->
@@ -1744,7 +1744,7 @@ html[data-theme="dark"] .priv-doc a{color:var(--turq);}
     <a href="#/" class="brandname"><b class="bn-marca">DM <span>Natação</span></b><b class="bn-ic" id="bn-ic" aria-hidden="true"></b><b class="bn-aba" id="bn-aba" aria-hidden="true"></b></a>
     <nav class="navlinks" id="navlinks">
       <a class="navlink" data-route="/" href="#/">Home</a>
-      <a class="navlink" data-route="/equipe" href="#/equipe">Equipe</a>
+      <a class="navlink" data-route="/equipe" href="#/equipe">Quem somos</a>
       <a class="navlink" data-route="/atletas" href="#/atletas">Atletas</a>
       <a class="navlink" data-route="/ranking" href="#/ranking">Ranking</a>
       <a class="navlink" data-route="/resultados" href="#/resultados">Resultados</a>
@@ -2579,8 +2579,9 @@ route('/equipe', viewEquipe);
 function viewEquipe(){
   return `
   <div class="wrap">
-    <div class="pagehead"><h1>Equipe</h1><p>Quem faz a DM Natação — corpo técnico e a história do time.</p></div>
+    <div class="pagehead"><h1>Quem somos</h1><p>Os professores e treinadores da DM Natação e a história da equipe.</p></div>
 
+    <div class="section-title"><span class="bar"></span>Professores e treinadores</div>
     <div class="staff-unified">
       <div class="su-photos">
         <img class="su-diego" src="${window.__IMG_DIEGO_COMEMORA__}" alt="Diego Meza comemorando na piscina" loading="lazy">
@@ -2588,25 +2589,25 @@ function viewEquipe(){
         <img class="su-daniel" src="${window.__IMG_DANIEL_EQUIPE__}" alt="Daniel Meza, da equipe técnica, sorrindo à beira da piscina" loading="lazy">
       </div>
       <div class="su-body">
-        <p class="bio-text"><span class="bio-col">À frente da DM Natação em Palmas-TO estão os irmãos Diego e Daniel. Diego é fundador da equipe, treinador e atleta competidor, com uma sólida trajetória na natação e vasta experiência em treinamentos e competições. Com mais de 19 anos envolvido com a natação, é recordista estadual em mais de 10 provas e já representou a Seleção Tocantinense.</span> <span class="bio-col">Daniel é treinador, atleta e árbitro nacional de Natação em Águas Abertas, atuando no desenvolvimento técnico dos nadadores e na formação esportiva da equipe. Com experiência no ensino de alunos de todas as idades e níveis, ambos conduzem os treinamentos com dedicação, paciência e paixão pela natação, acompanhando de perto a evolução de cada atleta dentro e fora das competições.</span></p>
+        <p class="bio-text"><span class="bio-col">À frente da DM Natação em Palmas-TO estão os irmãos Diego e Daniel. Diego é fundador da equipe, treinador e atleta competidor, com uma sólida trajetória na natação e vasta experiência em treinamentos e competições. Com mais de 19 anos envolvido com a natação, tem mais de 16 recordes estaduais e já representou a Seleção Tocantinense.</span> <span class="bio-col">Daniel é treinador, atleta e árbitro nacional de Natação em Águas Abertas, atuando no desenvolvimento técnico dos nadadores e na formação esportiva da equipe. Com experiência no ensino de alunos de todas as idades e níveis, ambos conduzem os treinamentos com dedicação, paciência e paixão pela natação, acompanhando de perto a evolução de cada atleta dentro e fora das competições.</span></p>
       </div>
     </div>
 
     <div class="team-grid">
       <div class="team-card">
-        <div class="team-role">Treinador · Fundador</div>
+        <div class="team-role">Professor e treinador · Fundador</div>
         <h3 class="team-name">Diego Meza</h3>
         <ul class="team-stats">
           <li>${medIco('ouro')} <b>Campeão Nacional</b></li>
           <li>${medIco('ouro')} <b>Campeão Norte-Nordeste</b> (100m Livre)</li>
           <li>🏅 <b>+16 recordes</b> estaduais</li>
           <li>🏊 <b>+19 anos</b> na natação</li>
-          <li>👨‍🏫 Instrutor desde 2018</li>
+          <li>👨‍🏫 <b>+8 anos</b> como instrutor</li>
         </ul>
         <button class="team-cv-btn" data-cv="diego">Ver currículo completo →</button>
       </div>
       <div class="team-card">
-        <div class="team-role">Professor · Árbitro Nacional</div>
+        <div class="team-role">Professor e treinador</div>
         <h3 class="team-name">Daniel Meza</h3>
         <ul class="team-stats">
           <li>🚩 <b>Árbitro Nacional</b> de Natação em Águas Abertas</li>
@@ -2696,7 +2697,7 @@ function viewEquipe(){
 
 const CV_DATA = {
   diego: {
-    nome: 'Diego Meza', role: 'Treinador · Fundador',
+    nome: 'Diego Meza', role: 'Professor e treinador · Fundador',
     secoes: [
       { titulo: 'Diferenciais', itens: [
         'Mais de 19 anos envolvido com a natação',
@@ -2716,12 +2717,6 @@ const CV_DATA = {
         'Recordista estadual em mais de 10 provas',
         'Guarda-vidas profissional',
       ]},
-      { titulo: 'Conquistas da equipe DM Natação', itens: [
-        '3º lugar por pontuação de equipes, categoria Infantil a Sênior — Campeonato Tocantinense de Natação, 2º Semestre 2026',
-        '3º lugar geral por equipes — II Torneio FAETO de Natação 2026',
-        '2º lugar geral por equipes — I Torneio FAETO de Natação 2026',
-        '3º lugar geral por equipes — Campeonato Tocantinense de Águas Abertas 2026, 26/04/2026 (primeiro pódio da equipe)',
-      ]},
       { titulo: 'Cursos e formação', itens: [
         'Professor de natação',
         'Curso de Metodologia da Natação — Tiago Martins',
@@ -2732,19 +2727,13 @@ const CV_DATA = {
     ]
   },
   daniel: {
-    nome: 'Daniel Meza', role: 'Professor · Árbitro Nacional',
+    nome: 'Daniel Meza', role: 'Professor e treinador',
     secoes: [
       { titulo: 'Atuação', itens: [
         'Professor de natação',
         'Árbitro Nacional de Natação em Águas Abertas',
         'Atleta',
         'Atua no desenvolvimento técnico da equipe',
-      ]},
-      { titulo: 'Conquistas da equipe DM Natação', itens: [
-        '3º lugar por pontuação de equipes, categoria Infantil a Sênior — Campeonato Tocantinense de Natação, 2º Semestre 2026',
-        '3º lugar geral por equipes — II Torneio FAETO de Natação 2026',
-        '2º lugar geral por equipes — I Torneio FAETO de Natação 2026',
-        '3º lugar geral por equipes — Campeonato Tocantinense de Águas Abertas 2026, 26/04/2026 (primeiro pódio da equipe)',
       ]},
       { titulo: 'Cursos', itens: [
         'Metodologia da Natação',
