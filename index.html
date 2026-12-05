@@ -6,7 +6,7 @@
 <!-- 25/10/2026 (segurança): o GitHub Pages não deixa configurar cabeçalhos, então a regra de conteúdo vai aqui.
      Só carrega: scripts do próprio site e do cdnjs, estilos e fontes do próprio site, imagens do site (img/ e SVG embutido).
      Ao incluir algo de outro endereço (vídeo, mapa, contador de visitas), acrescentar o endereço na regra certa. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-DXO4NYgv6xpKW+3DDZNgKO2Lanpsc1RWYPEyKsdlB8s=' 'sha256-kxt5HXpvy7yaMV6LEiWKhDzb4CSCjXBAQkrALxgWuoY=' 'sha256-siPcLIe5mjA+zhh0NoY6q3JXUG5b3TALK3yDdseIhDU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-sKYbh1Q1SEHTFcZ9VMUcMSmnhbJFlY+JqpaIaUP54Hk=' 'sha256-kxt5HXpvy7yaMV6LEiWKhDzb4CSCjXBAQkrALxgWuoY=' 'sha256-siPcLIe5mjA+zhh0NoY6q3JXUG5b3TALK3yDdseIhDU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DM Natação | Escola de natação em Palmas (TO)</title>
 <!-- 18/11/2026 (item c, domínio): endereço oficial e etiquetas de compartilhamento (Google, WhatsApp). Só texto, sem script: a CSP não muda. -->
@@ -563,6 +563,16 @@ html[data-theme="dark"] th.sortable-th.sort-desc::after{color:var(--turq);}
 .staffduo-highlight li b{color:var(--text);font-weight:600;}
 .staffduo-highlights{display:flex;gap:16px;align-items:stretch;width:100%;}
 .staffduo-highlights .staffduo-highlight{flex:1;min-width:0;}
+/* E2 (05/12/2026): Home com resumo dos professores + link para Quem somos */
+.staffduo-body{flex-direction:column;justify-content:center;gap:16px;}
+.staffduo-resumo{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted);text-wrap:pretty;}
+.staffduo-mais{align-self:flex-start;display:inline-block;background:var(--navy);color:#fff;padding:10px 18px;
+  border-radius:20px;font-size:13px;font-weight:700;text-decoration:none;transition:background .15s;}
+.staffduo-mais:hover{background:var(--navy-light);}
+.staffduo-mais:focus-visible{outline:2px solid var(--turq);outline-offset:3px;}
+html[data-theme="dark"] .staffduo-mais{background:var(--royal);}
+html[data-theme="dark"] .staffduo-mais:hover{background:#2A66D6;}
+.prof-mais{display:inline-block;margin-top:20px;}
 @media(max-width:720px){.staffcard-duo{flex-direction:column;align-items:center;text-align:left;}
   .staffcard-duo .staffduo-photo{width:100%;max-width:260px;height:auto;object-fit:initial;}
   .staffduo-highlights{flex-direction:column;}}
@@ -1751,7 +1761,7 @@ html[data-theme="dark"] .priv-doc a{color:var(--turq);}
       <a class="navlink" data-route="/competicoes" href="#/competicoes">Competições</a>
       <a class="navlink" data-route="/recordes" href="#/recordes">Recordes</a>
       <a class="navlink" data-route="/galeria" href="#/galeria">Galeria</a>
-      <a class="navlink" data-route="/contato" href="#/contato">Contato</a>
+      <a class="navlink" data-route="/contato" href="#/contato">Aulas e contato</a>
       <div class="nav-theme-row" id="nav-theme-row"><span>Modo dia / noite</span></div>
     </nav>
     <div class="navright">
@@ -2252,37 +2262,23 @@ function viewHome(){
       </div>
     </div>
 
-    <div class="section-title"><span class="bar"></span>Corpo técnico</div>
+    <div class="section-title"><span class="bar"></span>Professores e treinadores</div>
     <div class="staffcard staffcard-duo">
       <img class="staffduo-photo" src="${window.__IMG_PODIUM_FULL__}" alt="Diego e Daniel Meza com um troféu no pódio do Campeonato Tocantinense de Natação, novembro de 2026">
       <div class="staffduo-body">
         <div class="staffduo-highlights">
           <div class="staffduo-highlight">
-            <div class="role">Professor · Fundador</div>
+            <div class="role">Professor e treinador · Fundador</div>
             <h3>Diego Meza</h3>
-            <ul>
-              <li>${medIco('ouro')} <b>Campeão Nacional</b> 🇻🇪</li>
-              <li>${medIco('ouro')} <b>Campeão Norte-Nordeste</b> 🇧🇷 (100m Livre · 2019)</li>
-              <li>${medIco('ouro')} <b>Campeão Norte e Centro-Oeste</b> 🇧🇷</li>
-              <li>🏆 <b>Recordista estadual</b> — Tocantins</li>
-              <li>🏊 <b>Nº34 do Brasil</b> — 50m Borboleta</li>
-              <li>🛟 Guarda-vidas</li>
-            </ul>
-            <button class="team-cv-btn staffduo-cv-btn" data-cv="diego">Ver currículo completo →</button>
+            <p class="staffduo-resumo">Atleta competidor, campeão Norte-Nordeste e recordista estadual no Tocantins.</p>
           </div>
           <div class="staffduo-highlight">
-            <div class="role">Professor</div>
+            <div class="role">Professor e treinador</div>
             <h3>Daniel Meza</h3>
-            <ul>
-              <li>🏊 <b>Professor de Natação</b></li>
-              <li>📘 Curso de Metodologia da Natação — Tiago Martins</li>
-              <li>🤹 Curso de Recreação</li>
-              <li>⛑️ Curso de Primeiros Socorros</li>
-              <li>🚩 <b>Árbitro Nacional</b> de Natação em Águas Abertas</li>
-            </ul>
-            <button class="team-cv-btn staffduo-cv-btn" data-cv="daniel">Ver currículo completo →</button>
+            <p class="staffduo-resumo">Árbitro Nacional de Natação em Águas Abertas, com curso de Metodologia da Natação.</p>
           </div>
         </div>
+        <a class="staffduo-mais" href="#/equipe">Conheça os professores →</a>
       </div>
     </div>
 
@@ -4031,12 +4027,11 @@ route('/contato', viewContato);
 function viewContato(){
   return `
   <div class="wrap">
-    <div class="pagehead"><h1>Contato</h1><p>Fale com a equipe DM Natação.</p></div>
+    <div class="pagehead"><h1>Aulas e contato</h1><p>Aulas de natação em Palmas-TO para todas as idades. Fale com um dos professores.</p></div>
     <div class="contato-stack">
       <div class="contact-box prof-box">
         <div class="prof-aulas">
           <h3>Aulas de natação em Palmas-TO</h3>
-          <p>Da primeira braçada ao aperfeiçoamento da técnica, com orientação profissional.</p>
           <ul class="prof-points">
             <li><span class="pi" aria-hidden="true">📘</span><span><b>Ensino com metodologia:</b> aulas planejadas de acordo com o nível de cada aluno.</span></li>
             <li><span class="pi" aria-hidden="true">👥</span><span><b>Para todas as idades:</b> atendemos crianças, adolescentes e adultos, com os cuidados que cada fase exige.</span></li>
@@ -4045,19 +4040,13 @@ function viewContato(){
           </ul>
         </div>
         <div class="prof-sec">
-          <h3>Conheça os professores e treinadores</h3>
+          <h3>Fale com os professores</h3>
           <div class="prof-grid">
             <div class="prof">
               <div>
                 <h4>Diego Meza</h4>
                 <span class="prof-role">Professor e treinador · Fundador</span>
               </div>
-              <ul>
-                <li><span class="pi" aria-hidden="true">🏆</span><span>Atleta competidor: compete pela equipe e acompanha os atletas nas competições</span></li>
-                <li><span class="pi" aria-hidden="true">🏊</span><span>Mais de 19 anos envolvido com a natação</span></li>
-                <li><span class="pi" aria-hidden="true">📅</span><span>Mais de 8 anos como instrutor</span></li>
-              </ul>
-              <a class="prof-cv" href="#/equipe">Sobre o Diego →</a>
               <div class="contact-btns">
                 <a class="cbtn wa" href="https://wa.me/5563984605895" target="_blank" rel="noopener">${waIcon()} Fale com o Diego</a>
                 <a class="cbtn ig" href="https://www.instagram.com/diegoemeza1/" target="_blank" rel="noopener">${igIcon()} @diegoemeza1</a>
@@ -4068,18 +4057,13 @@ function viewContato(){
                 <h4>Daniel Meza</h4>
                 <span class="prof-role">Professor e treinador</span>
               </div>
-              <ul>
-                <li><span class="pi" aria-hidden="true">🏅</span><span>Suporte e acompanhamento aos atletas nas competições: tempos, orientação e organização de cada prova.</span></li>
-                <li><span class="pi" aria-hidden="true">🚩</span><span>Árbitro Nacional de Natação em Águas Abertas</span></li>
-                <li><span class="pi" aria-hidden="true">📘</span><span>Conhecimento em Metodologia da Natação</span></li>
-              </ul>
-              <a class="prof-cv" href="#/equipe">Sobre o Daniel →</a>
               <div class="contact-btns">
                 <a class="cbtn wa" href="https://wa.me/5563985114884" target="_blank" rel="noopener">${waIcon()} Fale com o Daniel</a>
                 <a class="cbtn ig" href="https://www.instagram.com/danielmezahp/" target="_blank" rel="noopener">${igIcon()} @danielmezahp</a>
               </div>
             </div>
           </div>
+          <a class="prof-cv prof-mais" href="#/equipe">Conheça os professores →</a>
         </div>
       </div>
       <div class="contact-box">
