@@ -6,7 +6,7 @@
 <!-- 25/10/2026 (segurança): o GitHub Pages não deixa configurar cabeçalhos, então a regra de conteúdo vai aqui.
      Só carrega: scripts do próprio site e do cdnjs, estilos e fontes do próprio site, imagens do site (img/ e SVG embutido).
      Ao incluir algo de outro endereço (vídeo, mapa, contador de visitas), acrescentar o endereço na regra certa. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-XyTxRi/vbOql4WwaIhdR4b0llTGZbDzSFeeL3JlpvbA=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-siPcLIe5mjA+zhh0NoY6q3JXUG5b3TALK3yDdseIhDU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-p2+h/+E0yNE/Kvx4y2i4p7NF7qySVDOmz0F8GSblWE8=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-siPcLIe5mjA+zhh0NoY6q3JXUG5b3TALK3yDdseIhDU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DM Natação | Escola de natação em Palmas (TO)</title>
 <!-- 18/11/2026 (item c, domínio): endereço oficial e etiquetas de compartilhamento (Google, WhatsApp). Só texto, sem script: a CSP não muda. -->
@@ -2025,7 +2025,8 @@ function currentHash(){ return location.hash.slice(1) || '/'; }
    location.replace troca o endereço sem criar um passo a mais no histórico (o Voltar do celular não fica preso). */
 const ROTAS_ANTIGAS = {ranking:'/resultados/medalhas', competicoes:'/resultados/competicoes', recordes:'/resultados/recordes'};
 function navigate(){
-  const novaRota = ROTAS_ANTIGAS[currentHash().split('/').filter(Boolean)[0]];
+  const antiga = currentHash().split('/').filter(Boolean)[0];   // só os 3 nomes da lista (#/constructor etc. não contam)
+  const novaRota = Object.prototype.hasOwnProperty.call(ROTAS_ANTIGAS, antiga) ? ROTAS_ANTIGAS[antiga] : null;
   if(novaRota){ location.replace('#' + novaRota); return; }   // o hashchange do replace chama navigate de novo
   const soConteudo = ehTrocaDePilula();   // E3: entre pílulas de Resultados só o conteúdo some e volta
   if(window.dmTransition) window.dmTransition(navigateCore, soConteudo ? RES_CONTEUDO : null); else navigateCore();
