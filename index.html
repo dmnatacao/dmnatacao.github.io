@@ -6,7 +6,7 @@
 <!-- 25/10/2026 (segurança): o GitHub Pages não deixa configurar cabeçalhos, então a regra de conteúdo vai aqui.
      Só carrega: scripts do próprio site e do cdnjs, estilos e fontes do próprio site, imagens do site (img/ e SVG embutido).
      Ao incluir algo de outro endereço (vídeo, mapa, contador de visitas), acrescentar o endereço na regra certa. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-t1i2YOQRx8I9jO2VTJbpKvjIGKjkVh8QEB1jX5rlhZw=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-siPcLIe5mjA+zhh0NoY6q3JXUG5b3TALK3yDdseIhDU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-Xg/5yFZHG5dVlSCWA82Fi41f8RbK4M5TUQKH6P7cJWE=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-siPcLIe5mjA+zhh0NoY6q3JXUG5b3TALK3yDdseIhDU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DM Natação | Escola de natação em Palmas (TO)</title>
 <!-- 18/11/2026 (item c, domínio): endereço oficial e etiquetas de compartilhamento (Google, WhatsApp). Só texto, sem script: a CSP não muda. -->
@@ -1771,10 +1771,10 @@ html[data-theme="dark"] .priv-doc a{color:var(--turq);}
     <a href="#/" class="brandname"><b class="bn-marca">DM <span>Natação</span></b><b class="bn-ic" id="bn-ic" aria-hidden="true"></b><b class="bn-aba" id="bn-aba" aria-hidden="true"></b></a>
     <nav class="navlinks" id="navlinks">
       <a class="navlink" data-route="/" href="#/">Home</a>
-      <a class="navlink" data-route="/equipe" href="#/equipe">Quem somos</a>
+      <a class="navlink" data-route="/quem-somos" href="#/quem-somos">Quem somos</a>
       <a class="navlink" data-route="/atletas" href="#/atletas">Atletas</a>
       <a class="navlink" data-route="/resultados" href="#/resultados/competicoes">Resultados</a>
-      <a class="navlink" data-route="/contato" href="#/contato">Aulas e contato</a>
+      <a class="navlink" data-route="/aulas-e-contato" href="#/aulas-e-contato">Aulas e contato</a>
       <div class="nav-theme-row" id="nav-theme-row"><span>Modo dia / noite</span></div>
     </nav>
     <div class="navright">
@@ -2032,10 +2032,17 @@ function currentHash(){ return location.hash.slice(1) || '/'; }
 /* E3 M2 (07/12/2026): endereços antigos (links já compartilhados) abrem a pílula certa de Resultados.
    location.replace troca o endereço sem criar um passo a mais no histórico (o Voltar do celular não fica preso). */
 /* E4 (07/12/2026): #/galeria abre Quem somos já na seção "Fotos e redes" */
-const ROTAS_ANTIGAS = {ranking:'/resultados/medalhas', competicoes:'/resultados/competicoes', recordes:'/resultados/recordes', galeria:'/equipe/fotos'};
+const ROTAS_ANTIGAS = {ranking:'/resultados/medalhas', competicoes:'/resultados/competicoes', recordes:'/resultados/recordes', galeria:'/quem-somos/fotos'};
+/* E5 (07/12/2026, João): endereços iguais ao menu. Os antigos #/equipe e #/contato continuam abrindo a página certa,
+   mantendo o resto do endereço (#/equipe/fotos → #/quem-somos/fotos). */
+const ROTAS_RENOMEADAS = {equipe:'/quem-somos', contato:'/aulas-e-contato'};
 function navigate(){
   const antiga = currentHash().split('/').filter(Boolean)[0];   // só os nomes da lista (#/constructor etc. não contam)
-  const novaRota = Object.prototype.hasOwnProperty.call(ROTAS_ANTIGAS, antiga) ? ROTAS_ANTIGAS[antiga] : null;
+  const tem = (lista)=>Object.prototype.hasOwnProperty.call(lista, antiga);
+  const resto = currentHash().split('/').filter(Boolean).slice(1).join('/');
+  // E5: um só comando de troca de endereço (a trava pre-push conta quantos existem); renomeadas mantêm o resto do endereço
+  const novaRota = tem(ROTAS_ANTIGAS) ? ROTAS_ANTIGAS[antiga]
+    : tem(ROTAS_RENOMEADAS) ? ROTAS_RENOMEADAS[antiga] + (resto ? '/' + resto : '') : null;
   if(novaRota){ location.replace('#' + novaRota); return; }   // o hashchange do replace chama navigate de novo
   const soConteudo = ehTrocaDePilula();   // E3: entre pílulas de Resultados só o conteúdo some e volta
   if(window.dmTransition) window.dmTransition(navigateCore, soConteudo ? RES_CONTEUDO : null); else navigateCore();
@@ -2114,8 +2121,8 @@ function navigateCore(){
   if(key === '/resultados') initResultadosHub();
   if(key === '/competicoes') initCompeticoesView();
   if(key === '/recordes') initRecordesView();
-  if(key === '/contato') initContatoView();
-  if(key === '/equipe'){ initEquipeView(); initGaleriaView(); if(parts[1] === 'fotos') vaiParaFotos(); }
+  if(key === '/aulas-e-contato') initContatoView();
+  if(key === '/quem-somos'){ initEquipeView(); initGaleriaView(); if(parts[1] === 'fotos') vaiParaFotos(); }
   if(key === '/privacidade') initPrivacidadeView();
   iconeDaAba(key);
   atualizaNomeAba(parts);
@@ -2131,15 +2138,16 @@ const TITULO_SITE = document.title;
 function anunciaAba(key, anterior, soPilula){
   const app = document.getElementById('app');
   const h1 = app.querySelector('.pagehead h1, h1');
-  const sub = key === '/resultados' ? app.querySelector('.res-titulo') : null;
+  /* em Resultados vale o nome da pílula (Competições, Prova a prova, Medalhas, Recordes), igual ao que a pessoa clicou */
+  const sub = key === '/resultados' ? (RES_SUBS[resSubAtual()] || {}).nome : '';
   const nome = h1 ? (h1.getAttribute('aria-label') || h1.textContent).trim() : '';
-  document.title = key === '/' || !nome ? TITULO_SITE : (sub ? sub.textContent.trim() + ' · ' : '') + nome + ' | DM Natação';
+  document.title = key === '/' || !nome ? TITULO_SITE : (sub ? sub + ' · ' : '') + nome + ' | DM Natação';
   if(!anterior || soPilula || !h1) return;
   h1.setAttribute('tabindex', '-1');
   h1.focus({preventScroll: true});
 }
 /* v8: ícone de natação ao lado do título de cada aba */
-const ICONE_ABA = {'/equipe':'borboleta','/atletas':'crawl','/ranking':'podio','/resultados':'cronometro','/competicoes':'bloco','/recordes':'golfinho','/galeria':'foto','/contato':'apito'};
+const ICONE_ABA = {'/quem-somos':'borboleta','/atletas':'crawl','/ranking':'podio','/resultados':'cronometro','/competicoes':'bloco','/recordes':'golfinho','/galeria':'foto','/aulas-e-contato':'apito'};
 function iconeDaAba(key){
   const ph = document.querySelector('#app .pagehead'), nome = ICONE_ABA[key];
   if(!ph || !nome || ph.querySelector('.ph-ic')) return;
@@ -2147,7 +2155,7 @@ function iconeDaAba(key){
   ph.insertAdjacentHTML('afterbegin', `<span class="ph-ic" aria-hidden="true">${svgIconeAba(key)}</span>`);
 }
 function svgIconeAba(key){
-  const v3 = ICONES_V3[key.slice(1)];
+  const v3 = ICONES_V3[({'quem-somos':'equipe','aulas-e-contato':'contato'})[key.slice(1)] || key.slice(1)];
   // v3: SVG direto no título, com ids únicos, para o degradê pegar as cores do modo noite
   const n = ++iconeSeq;
   return v3
@@ -2325,8 +2333,8 @@ function viewHome(){
         </div>
         <!-- E5 (07/12/2026, João opção 1): chamada discreta das aulas ao lado do link dos professores (o site é de dados; aula sem bloco próprio) -->
         <div class="staffduo-links">
-          <a class="staffduo-mais" href="#/equipe">Conheça os professores →</a>
-          <a class="hc-vermais" href="#/contato">Aulas e horários</a>
+          <a class="staffduo-mais" href="#/quem-somos">Conheça os professores →</a>
+          <a class="hc-vermais" href="#/aulas-e-contato">Aulas e horários</a>
         </div>
       </div>
     </div>
@@ -2624,7 +2632,7 @@ function initHomeCharts(){
 }
 
 /* ============ VIEW: EQUIPE ============ */
-route('/equipe', viewEquipe);
+route('/quem-somos', viewEquipe);
 /* ============ E3 M4 (07/12/2026): CONQUISTAS NUMA LISTA SÓ ============
    Esta lista alimenta "Conquistas recentes" (Quem somos) e a linha de destaque dos cartões em Resultados › Competições.
    Campeonato novo: acrescentar 1 item no TOPO (mais recente primeiro).
@@ -4149,7 +4157,7 @@ function initGaleriaView(){
 }
 
 /* ============ VIEW: CONTATO ============ */
-route('/contato', viewContato);
+route('/aulas-e-contato', viewContato);
 function viewContato(){
   return `
   <div class="wrap">
@@ -4189,7 +4197,7 @@ function viewContato(){
               </div>
             </div>
           </div>
-          <a class="prof-cv prof-mais" href="#/equipe">Conheça os professores →</a>
+          <a class="prof-cv prof-mais" href="#/quem-somos">Conheça os professores →</a>
         </div>
       </div>
       <div class="contact-box">
