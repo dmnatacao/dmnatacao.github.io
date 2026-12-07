@@ -6,7 +6,7 @@
 <!-- 25/10/2026 (segurança): o GitHub Pages não deixa configurar cabeçalhos, então a regra de conteúdo vai aqui.
      Só carrega: scripts do próprio site e do cdnjs, estilos e fontes do próprio site, imagens do site (img/ e SVG embutido).
      Ao incluir algo de outro endereço (vídeo, mapa, contador de visitas), acrescentar o endereço na regra certa. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-Xg/5yFZHG5dVlSCWA82Fi41f8RbK4M5TUQKH6P7cJWE=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-siPcLIe5mjA+zhh0NoY6q3JXUG5b3TALK3yDdseIhDU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-3nrRpuQni71q+XG/IzBGrbhrdy0bs5jrNKMqOMO68sQ=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-siPcLIe5mjA+zhh0NoY6q3JXUG5b3TALK3yDdseIhDU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DM Natação | Escola de natação em Palmas (TO)</title>
 <!-- 18/11/2026 (item c, domínio): endereço oficial e etiquetas de compartilhamento (Google, WhatsApp). Só texto, sem script: a CSP não muda. -->
@@ -1736,6 +1736,16 @@ html[data-theme="dark"] .priv-doc a{color:var(--turq);}
 .priv-destaque{margin:4px 0 12px;padding:12px 16px;border-left:3px solid var(--turq);border-radius:0 12px 12px 0;background:var(--gray-lt);}
 .priv-doc .priv-destaque li:last-child{margin-bottom:0;}
 .priv-contato{margin-top:32px;}
+/* Etapa D (07/12): texto corrido justificado só no computador (≥1024px); celular e tablet continuam alinhados à esquerda.
+   Só a Privacidade: é o único texto longo de coluna fixa (655px). Frases de 1–2 linhas (subtítulos, Aulas) ficaram de fora porque abriam buracos (até 3× o espaço).
+   Chrome no Windows quase nunca hifeniza em português, então 5 palavras da Privacidade levam &shy; (hífen invisível, só aparece se quebrar ali): espaço máximo 1,4× o normal.
+   O "Sobre a DM" já é justificado desde 05/11 (.bio-col). Abaixo de 1024px, hyphens:none ignora os &shy; (celular igual a antes). */
+.priv-doc p,.priv-doc li{hyphens:none;-webkit-hyphens:none;}
+/* Etapa D (07/12): quebra de linha caprichada nos textos corridos (todas as telas): evita palavra sozinha na última linha sem acrescentar linhas. Navegador antigo ignora. */
+.priv-doc p,.priv-doc li,.bio-col,.res-desc,.section-sub,.dm-lead,.tl-body{text-wrap:pretty;}
+@media(min-width:1024px){
+  .priv-doc p,.priv-doc li{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;}
+}
 @media(max-width:940px){
   .priv-grid{grid-template-columns:minmax(0,1fr);}
   .priv-indice{display:none;}
@@ -2704,7 +2714,7 @@ function viewEquipe(){
         <img class="su-daniel" src="${window.__IMG_DANIEL_EQUIPE__}" alt="Daniel Meza, da equipe técnica, sorrindo à beira da piscina" loading="lazy">
       </div>
       <div class="su-body">
-        <p class="bio-text"><span class="bio-col">À frente da DM Natação em Palmas-TO estão os irmãos Diego e Daniel. Diego é fundador da equipe, treinador e atleta competidor, com uma sólida trajetória na natação e vasta experiência em treinamentos e competições. Com mais de 19 anos envolvido com a natação, tem mais de 16 recordes estaduais e já representou a Seleção Tocantinense.</span> <span class="bio-col">Daniel é treinador, atleta e árbitro nacional de Natação em Águas Abertas, atuando no desenvolvimento técnico dos nadadores e na formação esportiva da equipe. Com experiência no ensino de alunos de todas as idades e níveis, ambos conduzem os treinamentos com dedicação, paciência e paixão pela natação, acompanhando de perto a evolução de cada atleta dentro e fora das competições.</span></p>
+        <p class="bio-text"><span class="bio-col">À frente da DM Natação em Palmas-TO estão os irmãos Diego e Daniel. Diego é fundador da equipe, treinador e atleta competidor, com uma sólida trajetória na natação e vasta experiência em treinamentos e competições. Com mais de 19 anos envolvido com a natação, tem mais de 16 recordes estaduais e já representou a Seleção&nbsp;Tocantinense.</span> <span class="bio-col">Daniel é treinador, atleta e árbitro nacional de Natação em Águas Abertas, atuando no desenvolvimento técnico dos nadadores e na formação esportiva da equipe. Com experiência no ensino de alunos de todas as idades e níveis, ambos conduzem os treinamentos com dedicação, paciência e paixão pela natação, acompanhando de perto a evolução de cada atleta dentro e fora das competições.</span></p>
       </div>
     </div>
 
@@ -4235,12 +4245,12 @@ const PRIV_SECOES = [
     </ul>
     <p>Não mostramos data completa de nascimento, documentos, endereço, telefone, e-mail nem dados de saúde. O site não tem cadastro, login, formulário nem pagamento.</p>`],
   ['De onde vêm e para quê', `
-    <p>Os resultados vêm dos boletins oficiais das entidades que organizam as competições, como a FAETO e a CBDA, que já os tornaram públicos. Usamos esses dados só para mostrar o histórico e as conquistas dos atletas e da equipe, com finalidade esportiva (Lei Geral de Proteção de Dados — LGPD, art. 7º, § 3º) e no melhor interesse das crianças e dos adolescentes (art. 14). Não vendemos, não emprestamos e não usamos os dados para publicidade.</p>`],
+    <p>Os resultados vêm dos boletins oficiais das entidades que organizam as competições, como a FAETO e a CBDA, que já os tornaram públicos. Usamos esses dados só para mostrar o histórico e as con&shy;quis&shy;tas dos atletas e da equipe, com finalidade esportiva (Lei Geral de Proteção de Dados — LGPD, art. 7º, § 3º) e no melhor interesse das crianças e dos adolescentes (art. 14). Não vendemos, não em&shy;pres&shy;ta&shy;mos e não usamos os dados para publicidade.</p>`],
   ['Atletas menores de idade', `
     <ul class="priv-destaque">
-      <li>Mostramos só o mínimo: nome, categoria e resultados oficiais, nada além do que está nos boletins. Não mostramos idade nem ano de nascimento de menores.</li>
+      <li>Mostramos só o mínimo: nome, categoria e resultados oficiais, nada além do que está nos bo&shy;le&shy;tins. Não mostramos idade nem ano de nascimento de menores.</li>
       <li>De 12 a 17 anos, o atleta aparece com o nome completo. Com menos de 12 anos, aparece só com o primeiro nome e a inicial do sobrenome (exemplo: Pedro M.).</li>
-      <li>Se um dos pais ou responsável pedir, <b>retiramos os dados do atleta</b>, sem prejuízo para aulas, treinos e competições.</li>
+      <li>Se um dos pais ou responsável pedir, <b>retiramos os dados do atleta</b>, sem prejuízo para aulas, trei&shy;nos e&nbsp;competições.</li>
     </ul>`],
   ['Cookies e serviços externos', `
     <p>O site não usa cookies, não mede visitas e não mostra anúncios. Para funcionar, ele usa dois serviços externos, que podem receber o endereço IP e dados técnicos de quem visita:</p>
@@ -4250,7 +4260,7 @@ const PRIV_SECOES = [
     </ul>
     <p>Os links para WhatsApp, Instagram e YouTube levam a sites de terceiros, com políticas próprias.</p>`],
   ['Seus direitos', `
-    <p>O atleta, ou um dos pais ou responsável se ele for menor, pode pedir para saber quais dados aparecem, corrigir dados errados, retirar os dados do site ou retirar uma autorização que tenha dado.</p>
+    <p>O atleta, ou um dos pais ou responsável se ele for menor, pode pedir para saber quais dados apa&shy;re&shy;cem, corrigir dados errados, retirar os dados do site ou retirar uma autorização que tenha dado.</p>
     <p>Peça pelo <a href="${PRIV_WA}" target="_blank" rel="noopener">WhatsApp (63) 98460-5895</a>, com o nome do atleta. Podemos pedir uma confirmação simples de quem pede, para proteger o atleta. <b>Respondemos em até 15 dias.</b> Você também pode procurar a Autoridade Nacional de Proteção de Dados (ANPD), em <a href="https://www.gov.br/anpd" target="_blank" rel="noopener">gov.br/anpd</a>.</p>`],
   ['Segurança e mudanças', `
     <p>O site usa conexão segura (HTTPS) e só a equipe responsável altera o conteúdo. Esta política pode ser atualizada; a data da versão em vigor fica no topo da página.</p>`]
