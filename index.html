@@ -6,7 +6,7 @@
 <!-- 25/10/2026 (segurança): o GitHub Pages não deixa configurar cabeçalhos, então a regra de conteúdo vai aqui.
      Só carrega: scripts do próprio site e do cdnjs, estilos e fontes do próprio site, imagens do site (img/ e SVG embutido).
      Ao incluir algo de outro endereço (vídeo, mapa, contador de visitas), acrescentar o endereço na regra certa. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-sKYbh1Q1SEHTFcZ9VMUcMSmnhbJFlY+JqpaIaUP54Hk=' 'sha256-kxt5HXpvy7yaMV6LEiWKhDzb4CSCjXBAQkrALxgWuoY=' 'sha256-siPcLIe5mjA+zhh0NoY6q3JXUG5b3TALK3yDdseIhDU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-XyTxRi/vbOql4WwaIhdR4b0llTGZbDzSFeeL3JlpvbA=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-siPcLIe5mjA+zhh0NoY6q3JXUG5b3TALK3yDdseIhDU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DM Natação | Escola de natação em Palmas (TO)</title>
 <!-- 18/11/2026 (item c, domínio): endereço oficial e etiquetas de compartilhamento (Google, WhatsApp). Só texto, sem script: a CSP não muda. -->
@@ -1426,6 +1426,14 @@ html[data-theme="dark"] .best-item.rec{border-color:var(--gold-brd);}
 .mm-tabs{display:flex;gap:8px;flex-wrap:wrap;}
 .mm-tab{font-size:13px;padding:8px 14px;min-height:36px;}
 .mm-tab:focus-visible,.mm-pbtn:focus-visible{outline:2px solid var(--turq);outline-offset:2px;}
+/* E3 (07/12/2026): pílulas de Resultados = links com o visual dos botões em fila (evo-tab); quebram em 2 linhas no celular */
+.res-pilulas{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 4px;}
+.res-pilula{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;font-size:14px;text-decoration:none;}
+.res-pilula:focus-visible{outline:2px solid var(--turq);outline-offset:2px;}
+.section-title.res-titulo{margin:28px 0 6px;}
+.comp-destaque{margin:10px 0 2px;}
+.conq-mais{margin:18px 0 0;}
+.res-desc{margin:0 0 4px;color:var(--muted);font-size:15px;line-height:1.55;max-width:62ch;}
 .mm-pisc{display:inline-flex;padding:4px;border-radius:999px;background:var(--white);border:1px solid var(--gray-brd);gap:4px;}
 .mm-pisc[hidden]{display:none;}
 .mm-pbtn{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;padding:6px 14px;min-height:32px;border-radius:999px;transition:background .2s ease,color .2s ease;}
@@ -1756,10 +1764,7 @@ html[data-theme="dark"] .priv-doc a{color:var(--turq);}
       <a class="navlink" data-route="/" href="#/">Home</a>
       <a class="navlink" data-route="/equipe" href="#/equipe">Quem somos</a>
       <a class="navlink" data-route="/atletas" href="#/atletas">Atletas</a>
-      <a class="navlink" data-route="/ranking" href="#/ranking">Ranking</a>
-      <a class="navlink" data-route="/resultados" href="#/resultados">Resultados</a>
-      <a class="navlink" data-route="/competicoes" href="#/competicoes">Competições</a>
-      <a class="navlink" data-route="/recordes" href="#/recordes">Recordes</a>
+      <a class="navlink" data-route="/resultados" href="#/resultados/competicoes">Resultados</a>
       <a class="navlink" data-route="/galeria" href="#/galeria">Galeria</a>
       <a class="navlink" data-route="/contato" href="#/contato">Aulas e contato</a>
       <div class="nav-theme-row" id="nav-theme-row"><span>Modo dia / noite</span></div>
@@ -2016,8 +2021,14 @@ const routes = {};
 function route(path, fn){ routes[path] = fn; }
 function currentHash(){ return location.hash.slice(1) || '/'; }
 /* v7: a troca de aba passa por uma transição curta (some 120 ms, volta 280 ms); a troca real fica em navigateCore */
+/* E3 M2 (07/12/2026): endereços antigos (links já compartilhados) abrem a pílula certa de Resultados.
+   location.replace troca o endereço sem criar um passo a mais no histórico (o Voltar do celular não fica preso). */
+const ROTAS_ANTIGAS = {ranking:'/resultados/medalhas', competicoes:'/resultados/competicoes', recordes:'/resultados/recordes'};
 function navigate(){
-  if(window.dmTransition) window.dmTransition(navigateCore); else navigateCore();
+  const novaRota = ROTAS_ANTIGAS[currentHash().split('/').filter(Boolean)[0]];
+  if(novaRota){ location.replace('#' + novaRota); return; }   // o hashchange do replace chama navigate de novo
+  const soConteudo = ehTrocaDePilula();   // E3: entre pílulas de Resultados só o conteúdo some e volta
+  if(window.dmTransition) window.dmTransition(navigateCore, soConteudo ? RES_CONTEUDO : null); else navigateCore();
 }
 /* 25/10/2026: ao voltar de um perfil, a aba de origem reaparece como estava (filtros, página, ordem e rolagem).
    O link "← Voltar para …" do perfil leva à aba de onde a pessoa veio (antes era sempre Atletas). */
@@ -2045,6 +2056,9 @@ function restauraAba(rota){
   setTimeout(ir, 450);   // de novo depois da transição de aba (que termina com um refresh do ScrollTrigger)
 }
 function nomeDaAba(rota){
+  /* E3 (07/12/2026): veio de uma pílula de Resultados → "Voltar para Medalhas" etc. (o menu não tem link para elas) */
+  const p = (rota || '').split('/').filter(Boolean);
+  if(p[0] === 'resultados') return (RES_SUBS[p[1]] || RES_SUBS.provas).nome;
   const a = document.querySelector(`.navlink[data-route="${rota}"]`);
   return a ? a.textContent.trim() : 'Atletas';
 }
@@ -2054,6 +2068,9 @@ function navigateCore(){
   const rotaNova = '/' + parts.join('/');
   const anterior = rotaAtual;
   const vindoDoPerfil = !!anterior && anterior.startsWith('/atleta/');
+  const ehTrocaParcial = ehTrocaDePilula();   // E3: calculado antes de rotaAtual mudar
+  // E3 M2: veio do cartão de uma competição com filtro novo → não trazer de volta a memória antiga da aba por cima dele
+  const filtroNovo = !!window.__filtroComp;
   if(anterior && !anterior.startsWith('/atleta/')) salvaAba(anterior);
   window.__abaExtra = null;
   if(parts[0] === 'atleta' && parts[1]){ if(!vindoDoPerfil) origemPerfil = anterior; }
@@ -2076,11 +2093,12 @@ function navigateCore(){
   }
   const key = '/'+(parts[0]||'');
   const viewFn = routes[key] || routes['/'];
-  app.innerHTML = viewFn();
+  const html = viewFn();
+  if(!(key === '/resultados' && ehTrocaParcial && trocaSoConteudo(app, html))) app.innerHTML = html;
   if(key === '/') { initEquipeView(); initHomeCharts(); initDestaquesDM(); }
   if(key === '/atletas') initAtletasView();
   if(key === '/ranking') initRankingView();
-  if(key === '/resultados') initResultadosView();
+  if(key === '/resultados') initResultadosHub();
   if(key === '/competicoes') initCompeticoesView();
   if(key === '/recordes') initRecordesView();
   if(key === '/contato') initContatoView();
@@ -2090,7 +2108,7 @@ function navigateCore(){
   iconeDaAba(key);
   atualizaNomeAba(parts);
   if(window.dmMotion) window.dmMotion(key);
-  if((vindoDoPerfil && rotaNova === origemPerfil) || voltandoHistorico) restauraAba(rotaNova);
+  if(!filtroNovo && ((vindoDoPerfil && rotaNova === origemPerfil) || voltandoHistorico)) restauraAba(rotaNova);
   voltandoHistorico = false;
 }
 /* v8: ícone de natação ao lado do título de cada aba */
@@ -2227,7 +2245,7 @@ function viewHome(){
       <p class="dm-lead">Atletas, resultados e recordes oficiais da equipe, com dados dos boletins oficiais das competições.</p>
       <div class="hero-actions dm-actions">
         <a href="#/atletas" class="btn btn-primary">Pesquisar atletas</a>
-        <a href="#/ranking" class="btn dm-btn-glass">Ver ranking interno</a>
+        <a href="#/resultados/medalhas" class="btn dm-btn-glass">Ver ranking interno</a>
       </div>
     </div>
     <svg class="dm-surface" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
@@ -2247,8 +2265,8 @@ function viewHome(){
 
     <div class="section-title"><span class="bar"></span>Estatísticas da equipe</div>
     <div class="gridcols3">
-      <div class="chartbox hc-card hc-espera" id="card-podio"><h3 class="hc-titulo" id="tit-podio">Pódio da equipe</h3><div class="chart-area" id="area-podio"></div><div class="med-info" id="info-podio"></div><a class="hc-vermais" href="#/ranking">Ver ranking</a></div>
-      <div class="chartbox hc-card hc-espera" id="card-estilo"><h3 class="hc-titulo" id="tit-estilo">Provas por estilo</h3><div class="chart-area" id="area-estilo"></div><div class="med-info" id="info-estilo"></div><a class="hc-vermais" href="#/resultados">Ver resultados</a></div>
+      <div class="chartbox hc-card hc-espera" id="card-podio"><h3 class="hc-titulo" id="tit-podio">Pódio da equipe</h3><div class="chart-area" id="area-podio"></div><div class="med-info" id="info-podio"></div><a class="hc-vermais" href="#/resultados/medalhas">Ver ranking</a></div>
+      <div class="chartbox hc-card hc-espera" id="card-estilo"><h3 class="hc-titulo" id="tit-estilo">Provas por estilo</h3><div class="chart-area" id="area-estilo"></div><div class="med-info" id="info-estilo"></div><a class="hc-vermais" href="#/resultados/provas">Ver resultados</a></div>
       <div class="chartbox hc-card hc-espera" id="card-cat"><h3 class="hc-titulo" id="tit-cat">Atletas por fase</h3><div class="chart-area" id="area-cat"></div><div class="med-info" id="info-cat"></div><a class="hc-vermais" href="#/atletas">Conhecer os atletas</a></div>
     </div>
     <div class="gridcols2" style="margin-top:16px;">
@@ -2286,7 +2304,7 @@ function viewHome(){
     ${proximasCompeticoesHTML()}
 
     <div class="section-title"><span class="bar"></span>Destaques DM</div>
-    <div class="section-sub">Os 5 melhores tempos da equipe em cada prova, masculino e feminino, na piscina e em águas abertas.</div>
+    <div class="section-sub">Os 5 tempos mais rápidos da equipe nas provas principais, no masculino e no feminino.</div>
 
     <div class="dest-ctl">
       ${[['piscina','🏊 Piscina'],['aguas','🌊 Águas Abertas']].map(([t,rot])=>`
@@ -2298,6 +2316,8 @@ function viewHome(){
     </div>
     <div class="dest-painel" id="dest-painel" aria-live="polite"></div>
     <p class="nota50" id="dest-nota50" hidden><span class="selo50">50 m</span> marca nadada em piscina de 50 m; as demais são de piscina de 25 m.</p>
+    <!-- E3 M5 (07/12/2026, opção A do João): Destaques = top 5 das provas principais; o 1º de cada prova fica em Resultados › Recordes -->
+    <p class="conq-mais"><a class="staffduo-mais" href="#/resultados/recordes">Ver o melhor tempo de cada prova →</a></p>
 
     ${patrocinadoresHTML('Patrocinadores', 'Empresas que apoiam a DM Nata\u00e7\u00e3o.')}
 
@@ -2572,6 +2592,64 @@ function initHomeCharts(){
 
 /* ============ VIEW: EQUIPE ============ */
 route('/equipe', viewEquipe);
+/* ============ E3 M4 (07/12/2026): CONQUISTAS NUMA LISTA SÓ ============
+   Esta lista alimenta "Conquistas recentes" (Quem somos) e a linha de destaque dos cartões em Resultados › Competições.
+   Campeonato novo: acrescentar 1 item no TOPO (mais recente primeiro).
+   - comps: nomes EXATOS da competição na base (DATA.resultados.competicao). Com comps, as medalhas são contadas da base.
+   - pills: só para o que não está na base (texto escrito à mão). m = 'ouro' | 'prata' | 'bronze' | 'trofeu' | ''.
+   - destaque: frase curta que aparece no cartão da competição (colocação da equipe, recordes). Opcional. */
+const CONQUISTAS = [
+  {titulo:'Tocantinense de Águas Abertas — 2º Semestre 2026', quando:'Palmas/TO · 22/11/2026 · Águas abertas', ouro:true,
+   texto:'DM Natação levou <b>6 atletas</b> e conquistou <b>6 medalhas</b> (pódio por categoria) nas provas de 500 m, 750 m e 1.500 m.',
+   comps:['Campeonato Tocantinense de Águas Abertas 2º Semestre 2026 - 1500m', 'Festival Tocantinense de Águas Abertas 2º Semestre 2026 - 750m', 'Festival Tocantinense de Águas Abertas 2º Semestre 2026 - 500m']},
+  {titulo:'Campeonato Tocantinense de Natação — 2º Semestre 2026', quando:'Palmas/TO · 20 a 21/11/2026 · Piscina 25m', ouro:true,
+   texto:'DM Natação levou <b>14 atletas</b> e conquistou o <b>3º lugar por pontuação de equipes na categoria Infantil a Sênior</b>, com <b>45 medalhas</b> e <b>5 recordes do campeonato</b>.',
+   comps:['Campeonato Tocantinense de Natação 2º Semestre 2026'], destaque:'3º lugar por equipes (Infantil a Sênior) · 5 recordes do campeonato'},
+  {titulo:'II Torneio FAETO de Natação 2026', quando:'Palmas/TO · 17/10/2026 · Piscina 25m', ouro:true,
+   texto:'DM Natação levou <b>14 atletas</b> e conquistou o <b>3º lugar geral por equipes</b>, com <b>25 medalhas</b>.',
+   comps:['II Torneio FAETO de Natação 2026'], destaque:'3º lugar geral por equipes'},
+  {titulo:'I Torneio FAETO de Natação 2026', quando:'Palmas/TO · 29/08/2026 · Piscina 25m', ouro:true,
+   texto:'DM Natação levou <b>15 atletas</b> e conquistou o <b>2º lugar geral por equipes</b>, com <b>22 medalhas</b>.',
+   comps:['I Torneio FAETO de Natação 2026'], destaque:'2º lugar geral por equipes'},
+  {titulo:'Campeonato Tocantinense de Águas Abertas 2026', quando:'Luzimangues/TO · 26/04/2026 · Águas abertas', ouro:true, semPills:true,
+   texto:'DM Natação levou <b>19 atletas</b> à competição e conquistou o <b>3º lugar geral por equipes</b>, o primeiro pódio da equipe.',
+   comps:['Camp. Tocantinense de Águas Abertas 2026 - 2,5km', 'Festival Tocantinense de Águas Abertas 2026 - 1250m'], destaque:'3º lugar geral por equipes · primeiro pódio da DM'},
+  {titulo:'35º Troféu Dr. Milton Medeiros', quando:'Fortaleza/CE · 17 a 19/07/2025', ouro:true,
+   texto:'Torneio Norte-Nordeste de Seleções — Diego Meza representou o Tocantins na categoria Sênior: <b>2 medalhas</b> e <b>4 novos recordes estaduais absolutos</b> em piscina de 50m.',
+   pills:[{m:'prata', t:'100m Costas — 1:00.40'}, {m:'bronze', t:'50m Borboleta — 25.03'}, {m:'trofeu', t:'100m Borboleta — 58.50'}, {m:'trofeu', t:'50m Peito — 30.60'}]},
+  {titulo:'Campeonato Tocantinense de Natação', quando:'Piscina 25m',
+   texto:'Diego Meza competiu em <b>6 provas</b> e venceu as <b>6</b>, com <b>4 recordes tocantinenses</b>:',
+   pills:[{m:'', t:'100 Medley — 1:02.02'}, {m:'', t:'50 Costas — 28.30 (invicto desde 2018)'}, {m:'', t:'50 Peito — 32.09'}, {m:'', t:'100 Costas — 1:04.31 (invicto desde 2018)'}]}
+];
+function conquistaPills(q){
+  let pills = q.pills || [];
+  if(q.comps && !q.semPills){
+    const n = {ouro:0, prata:0, bronze:0};
+    DATA.resultados.forEach(r=>{
+      if(!q.comps.includes(r.competicao)) return;
+      const c = String(r.colocacao);
+      if(c === '1º' || c === '1') n.ouro++; else if(c === '2º' || c === '2') n.prata++; else if(c === '3º' || c === '3') n.bronze++;
+    });
+    const nomes = {ouro:['ouro','ouros'], prata:['prata','pratas'], bronze:['bronze','bronzes']};
+    pills = Object.keys(n).filter(m=>n[m] > 0).map(m=>({m, t:`${n[m]} ${nomes[m][n[m] === 1 ? 0 : 1]}`}));
+  }
+  if(!pills.length) return '';
+  const cls = {prata:' rp-prata', bronze:' rp-bronze'};
+  return `<div class="recordpills">${pills.map(p=>`<span class="recordpill${cls[p.m] || ''}">${p.m === 'trofeu' ? '🏆' : p.m ? medIco(p.m) : ''}${p.m ? ' ' : ''}${p.t}</span>`).join('')}</div>`;
+}
+function conquistasHTML(){
+  return `<div class="timeline">${CONQUISTAS.map(q=>`
+      <div class="tl-item${q.ouro ? ' gold' : ''}">
+        <div class="tl-head"><h4>${q.titulo}</h4><span class="tl-date">${q.quando}</span></div>
+        <div class="tl-body">${q.texto}</div>
+        ${conquistaPills(q)}
+      </div>`).join('')}
+    </div>`;
+}
+function destaqueDaComp(nome){
+  const q = CONQUISTAS.find(x=>x.destaque && x.comps && x.comps.includes(nome));
+  return q ? q.destaque : '';
+}
 function viewEquipe(){
   return `
   <div class="wrap">
@@ -2616,67 +2694,8 @@ function viewEquipe(){
     </div>
 
     <div class="section-title"><span class="bar"></span>Conquistas recentes</div>
-    <div class="timeline">
-      <div class="tl-item gold">
-        <div class="tl-head"><h4>Tocantinense de Águas Abertas — 2º Semestre 2026</h4><span class="tl-date">Palmas/TO · 22/11/2026 · Águas abertas</span></div>
-        <div class="tl-body">DM Natação levou <b>6 atletas</b> e conquistou <b>6 medalhas</b> (pódio por categoria) nas provas de 500 m, 750 m e 1.500 m.</div>
-        <div class="recordpills">
-          <span class="recordpill">${medIco('ouro')} 4 ouros</span>
-          <span class="recordpill rp-bronze">${medIco('bronze')} 2 bronzes</span>
-        </div>
-      </div>
-      <div class="tl-item gold">
-        <div class="tl-head"><h4>Campeonato Tocantinense de Natação — 2º Semestre 2026</h4><span class="tl-date">Palmas/TO · 20 a 21/11/2026 · Piscina 25m</span></div>
-        <div class="tl-body">DM Natação levou <b>14 atletas</b> e conquistou o <b>3º lugar por pontuação de equipes na categoria Infantil a Sênior</b>, com <b>45 medalhas</b> e <b>5 recordes do campeonato</b>.</div>
-        <div class="recordpills">
-          <span class="recordpill">${medIco('ouro')} 22 ouros</span>
-          <span class="recordpill rp-prata">${medIco('prata')} 17 pratas</span>
-          <span class="recordpill rp-bronze">${medIco('bronze')} 6 bronzes</span>
-        </div>
-      </div>
-      <div class="tl-item gold">
-        <div class="tl-head"><h4>II Torneio FAETO de Natação 2026</h4><span class="tl-date">Palmas/TO · 17/10/2026 · Piscina 25m</span></div>
-        <div class="tl-body">DM Natação levou <b>14 atletas</b> e conquistou o <b>3º lugar geral por equipes</b>, com <b>25 medalhas</b>.</div>
-        <div class="recordpills">
-          <span class="recordpill">${medIco('ouro')} 12 ouros</span>
-          <span class="recordpill rp-prata">${medIco('prata')} 7 pratas</span>
-          <span class="recordpill rp-bronze">${medIco('bronze')} 6 bronzes</span>
-        </div>
-      </div>
-      <div class="tl-item gold">
-        <div class="tl-head"><h4>I Torneio FAETO de Natação 2026</h4><span class="tl-date">Palmas/TO · 29/08/2026 · Piscina 25m</span></div>
-        <div class="tl-body">DM Natação levou <b>15 atletas</b> e conquistou o <b>2º lugar geral por equipes</b>, com <b>22 medalhas</b>.</div>
-        <div class="recordpills">
-          <span class="recordpill">${medIco('ouro')} 11 ouros</span>
-          <span class="recordpill rp-prata">${medIco('prata')} 5 pratas</span>
-          <span class="recordpill rp-bronze">${medIco('bronze')} 6 bronzes</span>
-        </div>
-      </div>
-      <div class="tl-item gold">
-        <div class="tl-head"><h4>Campeonato Tocantinense de Águas Abertas 2026</h4><span class="tl-date">Luzimangues/TO · 26/04/2026 · Águas abertas</span></div>
-        <div class="tl-body">DM Natação levou <b>19 atletas</b> à competição e conquistou o <b>3º lugar geral por equipes</b>, o primeiro pódio da equipe.</div>
-      </div>
-      <div class="tl-item gold">
-        <div class="tl-head"><h4>35º Troféu Dr. Milton Medeiros</h4><span class="tl-date">Fortaleza/CE · 17 a 19/07/2025</span></div>
-        <div class="tl-body">Torneio Norte-Nordeste de Seleções — Diego Meza representou o Tocantins na categoria Sênior: <b>2 medalhas</b> e <b>4 novos recordes estaduais absolutos</b> em piscina de 50m.</div>
-        <div class="recordpills">
-          <span class="recordpill rp-prata">${medIco('prata')} 100m Costas — 1:00.40</span>
-          <span class="recordpill rp-bronze">${medIco('bronze')} 50m Borboleta — 25.03</span>
-          <span class="recordpill">🏆 100m Borboleta — 58.50</span>
-          <span class="recordpill">🏆 50m Peito — 30.60</span>
-        </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-head"><h4>Campeonato Tocantinense de Natação</h4><span class="tl-date">Piscina 25m</span></div>
-        <div class="tl-body">Diego Meza competiu em <b>6 provas</b> e venceu as <b>6</b>, com <b>4 recordes tocantinenses</b>:</div>
-        <div class="recordpills">
-          <span class="recordpill">100 Medley — 1:02.02</span>
-          <span class="recordpill">50 Costas — 28.30 (invicto desde 2018)</span>
-          <span class="recordpill">50 Peito — 32.09</span>
-          <span class="recordpill">100 Costas — 1:04.31 (invicto desde 2018)</span>
-        </div>
-      </div>
-    </div>
+    ${conquistasHTML()}
+    <p class="conq-mais"><a class="staffduo-mais" href="#/resultados/competicoes">Ver todas as competições →</a></p>
 
     ${patrocinadoresHTML('Quem apoia a DM', 'Empresas parceiras que apoiam a equipe.')}
 
@@ -3534,7 +3553,7 @@ function initRankingView(){
 function initContatoView(){ const el = document.getElementById('schedule-contato'); if(el) el.innerHTML = scheduleHTML(); }
 
 /* ============ VIEW: RESULTADOS ============ */
-route('/resultados', viewResultados);
+/* E3 (07/12/2026): '/resultados' agora é a aba com pílulas (viewResultadosHub, logo depois de Recordes) */
 function viewResultados(){
   const anos = allAnos();
   return `
@@ -3683,6 +3702,7 @@ function viewCompeticoes(){
           <span>📍 ${c.cidade||'Palmas/TO'}</span>
           <span class="comp-num">${plural(c.atletas.size, 'atleta', 'atletas')} · ${plural(c.provas, 'prova', 'provas')}</span>
         </div>
+        ${destaqueDaComp(c.nome) ? `<div class="recordpills comp-destaque"><span class="recordpill"><span aria-hidden="true">🏆</span> ${destaqueDaComp(c.nome)}</span></div>` : ''}
         <div class="comp-pe"><span class="comp-meds">${meds(c)}</span><span class="comp-acao"></span></div>
         <div class="comp-lista" hidden></div>
       </div>`;
@@ -3789,7 +3809,7 @@ function initCompeticoesView(){
         fixo.atualizar();
       } else {
         window.__filtroComp = c.nome;
-        location.hash = '#/resultados';
+        location.hash = '#/resultados/provas';   // E3 M2: pílula Prova a prova, já filtrada
       }
     };
     card.addEventListener('click', agir);
@@ -3810,6 +3830,57 @@ function seloSexo(sx){
   return `<span class="sx-selo">${sx === 'F' ? 'Feminino' : 'Masculino'}</span>`;
 }
 route('/recordes', viewRecordes);
+
+/* ============ E3 (07/12/2026): RESULTADOS UNIFICADOS ============
+   Uma aba com 4 pílulas; cada pílula é um link com endereço próprio (#/resultados/medalhas etc.), então dá para
+   compartilhar e o Voltar do celular funciona. O miolo de cada tela continua nas funções de antes; aqui só se troca
+   o cabeçalho delas pelo da aba: h1 "Resultados" + pílulas + h2 da seção com a descrição original. */
+const RES_SUBS = {
+  competicoes:{nome:'Competições',   titulo:'Competições',        view:()=>viewCompeticoes(), init:()=>initCompeticoesView()},
+  provas:     {nome:'Prova a prova', titulo:'Prova a prova',      view:()=>viewResultados(),  init:()=>initResultadosView()},
+  medalhas:   {nome:'Medalhas',      titulo:'Ranking interno',    view:()=>viewRanking(),     init:()=>initRankingView()},
+  recordes:   {nome:'Recordes',      titulo:'Recordes da equipe', view:()=>viewRecordes(),    init:()=>initRecordesView()}
+};
+function resSubAtual(){
+  const p = currentHash().split('/').filter(Boolean);
+  return RES_SUBS[p[1]] ? p[1] : 'provas';   // #/resultados sozinho = Prova a prova, como antes (links antigos)
+}
+function viewResultadosHub(){
+  const sub = resSubAtual(), s = RES_SUBS[sub];
+  const pilulas = Object.entries(RES_SUBS).map(([k, o])=>
+    `<a class="evo-tab res-pilula${k === sub ? ' active' : ''}" href="#/resultados/${k}"${k === sub ? ' aria-current="page"' : ''}>${o.nome}</a>`).join('');
+  return s.view().replace(/<div class="pagehead"><h1>[^<]*<\/h1><p>([^<]*)<\/p><\/div>/, (m, desc)=>
+    `<div class="pagehead res-fixo"><h1>Resultados</h1><p>Competições, tempos prova a prova, medalhas e recordes da equipe DM Natação.</p></div>
+    <nav class="res-pilulas res-fixo" aria-label="Seções de Resultados">${pilulas}</nav>
+    <h2 class="section-title res-titulo res-fixo">${s.titulo}</h2><p class="res-desc res-fixo">${desc}</p>`);
+}
+function initResultadosHub(){ RES_SUBS[resSubAtual()].init(); }
+/* E3 (07/12/2026, pedido do João): ao trocar de pílula, o cabeçalho (.res-fixo: título, pílulas, subtítulo) fica parado
+   e só o conteúdo de baixo troca e entra animado. O cabeçalho não é recriado: a onda do título segue sem pular e
+   o foco do teclado continua na pílula clicada. */
+const RES_CONTEUDO = '#app .wrap > :not(.res-fixo)';
+function ehTrocaDePilula(){
+  const nova = currentHash().split('/').filter(Boolean)[0];
+  return nova === 'resultados' && !!rotaAtual && rotaAtual.split('/').filter(Boolean)[0] === 'resultados'
+    && !!document.querySelector('#app .res-pilulas');
+}
+function trocaSoConteudo(app, html){
+  const velho = app.querySelector('.wrap'), tpl = document.createElement('template');
+  tpl.innerHTML = html;
+  const novo = tpl.content.querySelector('.wrap');
+  if(!velho || !novo || !velho.querySelector('.res-pilulas')) return false;
+  const nNav = novo.querySelector('.res-pilulas');
+  velho.querySelectorAll('.res-pilula').forEach(a=>{
+    const igual = nNav.querySelector(`.res-pilula[href="${a.getAttribute('href')}"]`), on = !!(igual && igual.classList.contains('active'));
+    a.classList.toggle('active', on);
+    if(on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  ['.res-titulo', '.res-desc'].forEach(c=>{ const v = velho.querySelector(c), n = novo.querySelector(c); if(v && n) v.textContent = n.textContent; });
+  velho.querySelectorAll(':scope > :not(.res-fixo)').forEach(el=>el.remove());
+  [...novo.children].filter(el=>!el.classList.contains('res-fixo')).forEach(el=>velho.appendChild(el));
+  return true;
+}
+route('/resultados', viewResultadosHub);
 function viewRecordes(){
   const recs = teamRecords().slice().sort((a,b)=> parseDateBR(b.data)-parseDateBR(a.data) || a.distancia-b.distancia || a.estilo.localeCompare(b.estilo));
   const estilos = ['Livre','Costas','Peito','Borboleta','Medley','Águas Abertas'].filter(e=>DATA.resultados.some(r=>r.estilo===e));
@@ -4210,12 +4281,22 @@ function initPrivacidadeView(){
 
   /* v7: troca de aba — a página some um pouco para cima e volta subindo (só opacidade e posição) */
   let trans = null;
-  window.dmTransition = function(swap){
+  window.dmTransition = function(swap, so){
     const app = document.getElementById('app');
     if(trans){ trans.kill(); trans = null; }
     if(RMQ.matches || !app || !app.firstElementChild){ if(app) gsap.set(app, {clearProps:'opacity,transform'}); swap(); return; }
     let trocou = false;
     const troca = ()=>{ if(!trocou){ trocou = true; swap(); } };
+    /* E3 (07/12/2026): "so" = só estes elementos fazem a troca (pílulas de Resultados: o cabeçalho fica parado) */
+    if(so){
+      gsap.set(app, {clearProps:'opacity,transform'});
+      const t = trans = gsap.timeline({onComplete:()=>{ if(trans === t) trans = null; ScrollTrigger.refresh(); }})
+        .to(gsap.utils.toArray(so), {opacity:0, y:-6, duration:.12, ease:'power2.in', overwrite:true})
+        .add(troca)
+        .add(()=>{ gsap.fromTo(gsap.utils.toArray(so), {opacity:0, y:14}, {opacity:1, y:0, duration:.28, ease:'power3.out', clearProps:'opacity,transform'}); });
+      setTimeout(()=>{ if(trans === t && !trocou){ t.kill(); trans = null; troca(); gsap.set(gsap.utils.toArray(so), {clearProps:'opacity,transform'}); } }, 450);
+      return;
+    }
     const t = trans = gsap.timeline({onComplete:()=>{ if(trans === t) trans = null; ScrollTrigger.refresh(); }})
       .to(app, {opacity:0, y:-6, duration:.12, ease:'power2.in', overwrite:true})
       .add(troca)
@@ -4229,11 +4310,12 @@ function initPrivacidadeView(){
   const REVEAL = '#app .pagehead p, #app .filterbar, #app .nota50, #app .patro, #app .section-title, #app .section-sub, #app .acard, #app .tablewrap, #app .card, #app .comp-card, #app .caixa-ano, #app .record-card, #app .chartbox, #app .statcard';
   function subpageMotion(){
     const h1 = document.querySelector('#app .pagehead h1, #app .profile-head h1, #app h1');
-    if(h1) gsap.fromTo(h1, {clipPath:'inset(0% 0% 100% 0%)', y:'0.45em'},
+    // E3 (07/12/2026): em Resultados o título, as pílulas e o subtítulo (.res-fixo) não têm entrada animada
+    if(h1 && !h1.closest('.res-fixo')) gsap.fromTo(h1, {clipPath:'inset(0% 0% 100% 0%)', y:'0.45em'},
       {clipPath:'inset(0% 0% -20% 0%)', y:0, duration:.7, ease:'power3.out', delay:.05, clearProps:'clipPath,transform'});
     let items = gsap.utils.toArray(REVEAL);
     // dentro de caixas que abrem/fecham (<details>) a posição muda depois: essas entram sem animação
-    items = items.filter(el=>!el.parentElement.closest('details'));
+    items = items.filter(el=>!el.parentElement.closest('details') && !el.closest('.res-fixo'));
     items = items.filter(el=>!items.some(o=>o!==el && o.contains(el))).slice(0, 60);
     if(!items.length) return;
     gsap.set(items, {y:20, opacity:0});
