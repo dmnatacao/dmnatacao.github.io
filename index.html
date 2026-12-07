@@ -6,7 +6,7 @@
 <!-- 25/10/2026 (segurança): o GitHub Pages não deixa configurar cabeçalhos, então a regra de conteúdo vai aqui.
      Só carrega: scripts do próprio site e do cdnjs, estilos e fontes do próprio site, imagens do site (img/ e SVG embutido).
      Ao incluir algo de outro endereço (vídeo, mapa, contador de visitas), acrescentar o endereço na regra certa. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-ys0HLDxFJb2WN5/Wai6m1AO3p5u6e1tmmQqNiOlsRjA=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-siPcLIe5mjA+zhh0NoY6q3JXUG5b3TALK3yDdseIhDU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-t1i2YOQRx8I9jO2VTJbpKvjIGKjkVh8QEB1jX5rlhZw=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-siPcLIe5mjA+zhh0NoY6q3JXUG5b3TALK3yDdseIhDU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DM Natação | Escola de natação em Palmas (TO)</title>
 <!-- 18/11/2026 (item c, domínio): endereço oficial e etiquetas de compartilhamento (Google, WhatsApp). Só texto, sem script: a CSP não muda. -->
@@ -573,6 +573,11 @@ html[data-theme="dark"] th.sortable-th.sort-desc::after{color:var(--turq);}
 html[data-theme="dark"] .staffduo-mais{background:var(--royal);}
 html[data-theme="dark"] .staffduo-mais:hover{background:#2A66D6;}
 .prof-mais{display:inline-block;margin-top:20px;}
+/* E5: o título recebe o foco só para o leitor de tela anunciar a aba; não é clicável, então sem anel */
+#app h1[tabindex="-1"]:focus{outline:none;}
+/* E5 (07/12/2026): botão dos professores + link de texto das aulas na mesma linha (celular: quebra se faltar espaço) */
+.staffduo-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;}
+.staffduo-links .hc-vermais{margin-top:0;margin-left:-10px;}  /* -10px: o texto alinha com o botão quando quebra para a linha de baixo */
 @media(max-width:720px){.staffcard-duo{flex-direction:column;align-items:center;text-align:left;}
   .staffcard-duo .staffduo-photo{width:100%;max-width:260px;height:auto;object-fit:initial;}
   .staffduo-highlights{flex-direction:column;}}
@@ -1849,7 +1854,7 @@ const PATROCINADORES = [
   {nome:'Kampai', img:'img/patrocinadores/kampai.webp', fundo:'cheio'},
 ];
 function patrocinadoresHTML(titulo, sub){
-  return `<div class="section-title"><span class="bar"></span>${titulo}</div>
+  return `<div role="heading" aria-level="2" class="section-title"><span class="bar"></span>${titulo}</div>
     <div class="section-sub">${sub}</div>
     <div class="patro-grid">${PATROCINADORES.map(p=>`<figure class="patro ${p.fundo}"><img src="${p.img}" alt="${p.nome}" loading="lazy" decoding="async"></figure>`).join('')}</div>`;
 }
@@ -2080,7 +2085,9 @@ function navigateCore(){
   window.__abaExtra = null;
   if(parts[0] === 'atleta' && parts[1]){ if(!vindoDoPerfil) origemPerfil = anterior; }
   rotaAtual = rotaNova;
-  document.querySelectorAll('.navlink').forEach(a=>a.classList.toggle('active', a.dataset.route === '/'+(parts[0]||'')));
+  /* E5 (07/12/2026): aria-current diz ao leitor de tela qual aba está aberta (o destaque visual continua na classe active) */
+  document.querySelectorAll('.navlink').forEach(a=>{ const on = a.dataset.route === '/'+(parts[0]||'');
+    a.classList.toggle('active', on); if(on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   window.scrollTo({top:0});
   document.body.classList.toggle('topo-cena', !parts[0]);
   atualizaTopo();
@@ -2094,6 +2101,7 @@ function navigateCore(){
     initPerfilCaixas();
     atualizaNomeAba(parts);
     if(window.dmMotion) window.dmMotion('/atleta');
+    anunciaAba('/atleta', anterior, false);   // E5: perfil também anuncia (título = nome do atleta)
     return;
   }
   const key = '/'+(parts[0]||'');
@@ -2114,6 +2122,21 @@ function navigateCore(){
   if(window.dmMotion) window.dmMotion(key);
   if(!filtroNovo && ((vindoDoPerfil && rotaNova === origemPerfil) || voltandoHistorico)) restauraAba(rotaNova);
   voltandoHistorico = false;
+  anunciaAba(key, anterior, ehTrocaParcial);
+}
+/* E5 (07/12/2026): ao trocar de aba, o título do navegador muda e o foco vai para o título da página,
+   para o leitor de tela anunciar onde a pessoa chegou. Na 1ª carga o foco não se move; entre pílulas de Resultados
+   só o título do navegador muda (o foco fica nas pílulas). */
+const TITULO_SITE = document.title;
+function anunciaAba(key, anterior, soPilula){
+  const app = document.getElementById('app');
+  const h1 = app.querySelector('.pagehead h1, h1');
+  const sub = key === '/resultados' ? app.querySelector('.res-titulo') : null;
+  const nome = h1 ? (h1.getAttribute('aria-label') || h1.textContent).trim() : '';
+  document.title = key === '/' || !nome ? TITULO_SITE : (sub ? sub.textContent.trim() + ' · ' : '') + nome + ' | DM Natação';
+  if(!anterior || soPilula || !h1) return;
+  h1.setAttribute('tabindex', '-1');
+  h1.focus({preventScroll: true});
 }
 /* v8: ícone de natação ao lado do título de cada aba */
 const ICONE_ABA = {'/equipe':'borboleta','/atletas':'crawl','/ranking':'podio','/resultados':'cronometro','/competicoes':'bloco','/recordes':'golfinho','/galeria':'foto','/contato':'apito'};
@@ -2267,7 +2290,7 @@ function viewHome(){
       <div class="statcard"><div class="stat-num">${stats.competicoes}</div><div class="stat-label">Competições</div></div>
     </div>
 
-    <div class="section-title"><span class="bar"></span>Estatísticas da equipe</div>
+    <div role="heading" aria-level="2" class="section-title"><span class="bar"></span>Estatísticas da equipe</div>
     <div class="gridcols3">
       <div class="chartbox hc-card hc-espera" id="card-podio"><h3 class="hc-titulo" id="tit-podio">Pódio da equipe</h3><div class="chart-area" id="area-podio"></div><div class="med-info" id="info-podio"></div><a class="hc-vermais" href="#/resultados/medalhas">Ver ranking</a></div>
       <div class="chartbox hc-card hc-espera" id="card-estilo"><h3 class="hc-titulo" id="tit-estilo">Provas por estilo</h3><div class="chart-area" id="area-estilo"></div><div class="med-info" id="info-estilo"></div><a class="hc-vermais" href="#/resultados/provas">Ver resultados</a></div>
@@ -2284,7 +2307,7 @@ function viewHome(){
       </div>
     </div>
 
-    <div class="section-title"><span class="bar"></span>Professores e treinadores</div>
+    <div role="heading" aria-level="2" class="section-title"><span class="bar"></span>Professores e treinadores</div>
     <div class="staffcard staffcard-duo">
       <img class="staffduo-photo" src="${window.__IMG_PODIUM_FULL__}" alt="Diego e Daniel Meza com um troféu no pódio do Campeonato Tocantinense de Natação, novembro de 2026">
       <div class="staffduo-body">
@@ -2300,14 +2323,20 @@ function viewHome(){
             <p class="staffduo-resumo">Árbitro Nacional de Natação em Águas Abertas, com curso de Metodologia da Natação.</p>
           </div>
         </div>
-        <a class="staffduo-mais" href="#/equipe">Conheça os professores →</a>
+        <!-- E5 (07/12/2026, João opção 1): chamada discreta das aulas ao lado do link dos professores (o site é de dados; aula sem bloco próprio) -->
+        <div class="staffduo-links">
+          <a class="staffduo-mais" href="#/equipe">Conheça os professores →</a>
+          <a class="hc-vermais" href="#/contato">Aulas e horários</a>
+        </div>
       </div>
     </div>
 
-    <div class="section-title"><span class="bar"></span>Próximas competições</div>
+    <div role="heading" aria-level="2" class="section-title"><span class="bar"></span>Próximas competições</div>
     ${proximasCompeticoesHTML()}
+    <!-- E5 (07/12/2026, João): a Home mostra só a chamada; a lista completa mora em Resultados › Competições -->
+    <p class="conq-mais"><a class="staffduo-mais" href="#/resultados/competicoes">Ver competições já realizadas →</a></p>
 
-    <div class="section-title"><span class="bar"></span>Destaques DM</div>
+    <div role="heading" aria-level="2" class="section-title"><span class="bar"></span>Destaques DM</div>
     <div class="section-sub">Os 5 tempos mais rápidos da equipe nas provas principais, no masculino e no feminino.</div>
 
     <div class="dest-ctl">
@@ -2659,7 +2688,7 @@ function viewEquipe(){
   <div class="wrap">
     <div class="pagehead"><h1>Quem somos</h1><p>Os professores e treinadores da DM Natação e a história da equipe.</p></div>
 
-    <div class="section-title"><span class="bar"></span>Professores e treinadores</div>
+    <div role="heading" aria-level="2" class="section-title"><span class="bar"></span>Professores e treinadores</div>
     <div class="staff-unified">
       <div class="su-photos">
         <img class="su-diego" src="${window.__IMG_DIEGO_COMEMORA__}" alt="Diego Meza comemorando na piscina" loading="lazy">
@@ -2697,7 +2726,7 @@ function viewEquipe(){
       </div>
     </div>
 
-    <div class="section-title"><span class="bar"></span>Conquistas recentes</div>
+    <div role="heading" aria-level="2" class="section-title"><span class="bar"></span>Conquistas recentes</div>
     ${conquistasHTML()}
     <p class="conq-mais"><a class="staffduo-mais" href="#/resultados/competicoes">Ver todas as competições →</a></p>
 
@@ -2914,7 +2943,7 @@ function viewAtletas(){
       <div class="resultcount" id="resultcount"></div>
     </div>
 
-    <div class="section-title"><span class="bar"></span>Atletas</div>
+    <div role="heading" aria-level="2" class="section-title"><span class="bar"></span>Atletas</div>
     <div class="cards" id="cards"></div>
 
     <details class="year-box caixa-detalhe">
@@ -3145,7 +3174,7 @@ function viewAtletaDetail(slug){
       </div>
     </div>
 
-    <div class="section-title"><span class="bar"></span>Melhores tempos</div>
+    <div role="heading" aria-level="2" class="section-title"><span class="bar"></span>Melhores tempos</div>
     ${porTipo(best).map(g=>`<h3 class="tipo-sub">${compTypeBadge(g.aa)}</h3>
     <div class="best-grid">
       ${g.itens.map(b=>`<div class="best-item ${b.recorde?'rec':''}">
@@ -3154,7 +3183,7 @@ function viewAtletaDetail(slug){
       </div>`).join('')}
     </div>`).join('')}
 
-    <div class="section-title"><span class="bar"></span>Ranking interno da equipe</div>
+    <div role="heading" aria-level="2" class="section-title"><span class="bar"></span>Ranking interno da equipe</div>
     <div class="section-sub">Posição do(a) atleta entre os companheiros de equipe, por prova</div>
     ${porTipo(best).map(g=>`<h3 class="tipo-sub">${compTypeBadge(g.aa)}</h3>
     <div class="tablewrap"><div style="overflow-x:auto;"><table>
@@ -3168,7 +3197,7 @@ function viewAtletaDetail(slug){
       }).join('')}</tbody>
     </table></div></div>`).join('')}
 
-    <div class="section-title"><span class="bar"></span>Histórico completo</div>
+    <div role="heading" aria-level="2" class="section-title"><span class="bar"></span>Histórico completo</div>
     ${caixaPerfil('hist', 'Histórico completo', `<b>${rows.length}</b> ${rows.length === 1 ? 'resultado' : 'resultados'}${periodoAnos(rows)}`, 'Ver todos', `
     <div class="section-sub">Clique nos títulos das colunas para ordenar.</div>
     <div class="tablewrap"><div style="overflow-x:auto;"><table>
@@ -3183,7 +3212,7 @@ function viewAtletaDetail(slug){
         <td>${placeCell(r.colocacao)}</td><td>${fmt(r.pontos)}</td><td>${fmt(r.it)}</td></tr>`).join('')}</tbody>
     </table></div></div>`)}
 
-    <div class="section-title"><span class="bar"></span>Linha do tempo de competições</div>
+    <div role="heading" aria-level="2" class="section-title"><span class="bar"></span>Linha do tempo de competições</div>
     ${caixaPerfil('linha', 'Linha do tempo', `<b>${competicoes.length}</b> ${competicoes.length === 1 ? 'competição' : 'competições'}${periodoAnos(rows)}`, 'Ver todas', `
     <div class="timeline">
       ${competicoes.map(c=>`<div class="tl-item"><div class="tl-head"><h4>${c.comp}</h4><span class="tl-date">${c.datas}</span></div></div>`).join('')}
@@ -3485,7 +3514,7 @@ function viewRanking(){
       <div class="resultcount" id="r-count"></div>
     </div>
     <div class="rk-podio" id="r-podio" aria-label="Pódio"></div>
-    <div class="section-title rk-titulo" id="r-titulo">Classificação</div>
+    <div role="heading" aria-level="3" class="section-title rk-titulo" id="r-titulo">Classificação</div>
     <div class="section-sub rk-dica">Clique nos títulos das colunas para ordenar.</div>
     <div class="tablewrap rk-tabela" id="r-tabela"><div style="overflow-x:auto;"><table>
       <thead id="r-thead"><tr>
@@ -3715,9 +3744,9 @@ function viewCompeticoes(){
   return `
   <div class="wrap">
     <div class="pagehead"><h1>Competições</h1><p>Próximos eventos e todas as competições em que a equipe DM Natação esteve presente.</p></div>
-    <div class="section-title"><span class="bar"></span>Próximas competições</div>
+    <div role="heading" aria-level="3" class="section-title"><span class="bar"></span>Próximas competições</div>
     ${proximasCompeticoesHTML()}
-    <div class="section-title"><span class="bar"></span>Já realizadas</div>
+    <div role="heading" aria-level="3" class="section-title"><span class="bar"></span>Já realizadas</div>
     <div class="year-list">
       ${years.map((y,i)=>{
         const list = byYear[y];
@@ -3895,7 +3924,7 @@ function viewRecordes(){
   <div class="wrap">
     <div class="pagehead"><h1>Recordes da Equipe</h1><p>Recordes oficiais conquistados pela DM Natação e a melhor marca da equipe em cada prova.</p></div>
 
-    <div class="section-title rec-primeiro">Recordes oficiais</div>
+    <div role="heading" aria-level="3" class="section-title rec-primeiro">Recordes oficiais</div>
     <p class="section-sub"><b class="rc-sigla">RC</b> = Recorde do Campeonato: o melhor tempo da história daquela competição.</p>
     <div class="rec-grid">
       ${recs.map(r=>`
@@ -3911,7 +3940,7 @@ function viewRecordes(){
       </div>`).join('') || `<div class="empty-state"><p>Nenhum recorde oficial registrado ainda.</p></div>`}
     </div>
 
-    <div class="section-title">Melhores marcas da equipe</div>
+    <div role="heading" aria-level="3" class="section-title">Melhores marcas da equipe</div>
     <p class="section-sub">O melhor tempo de um atleta da DM em cada prova. Piscinas de 25 m e 50 m ficam separadas porque os tempos não se comparam.</p>
     <div class="mm-ctl">
       <div class="mm-tabs" role="tablist" aria-label="Estilo">
@@ -4024,14 +4053,14 @@ function galeriaHTML(){
   const photoSlidesCopy = photoSlides.map(s => s.replace('class="photo-slide"', 'class="photo-slide" aria-hidden="true"').replace(/ alt="[^"]+"/, ' alt=""'));
   return `
   <section id="fotos" class="secao-fotos" aria-labelledby="fotos-titulo">
-    <div class="section-title" id="fotos-titulo"><span class="bar"></span>Fotos e redes</div>
+    <div role="heading" aria-level="2" class="section-title" id="fotos-titulo"><span class="bar"></span>Fotos e redes</div>
     <div class="section-sub">Diego e Daniel Meza dentro e fora da piscina: treinos, provas e conquistas.</div>
 
     <div class="photo-carousel">
       <div class="photo-track" style="--n:${photoSlides.length}">${photoSlides.join('')}${photoSlidesCopy.join('')}</div>
     </div>
 
-    <div class="section-title"><span class="bar"></span>Siga nas redes</div>
+    <div role="heading" aria-level="2" class="section-title"><span class="bar"></span>Siga nas redes</div>
     <div class="ig-static-row">${igCards.join('')}
       <a class="ig-card yt-card" href="${YT_URL}" target="_blank" rel="noopener">
         <img class="ig-card-photo" src="${window.__IMG_DIEGO_COMEMORA__}" alt="Canal de Diego Meza no YouTube" style="object-position:62% 30%">
