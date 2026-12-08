@@ -6,7 +6,7 @@
 <!-- 25/10/2026 (segurança): o GitHub Pages não deixa configurar cabeçalhos, então a regra de conteúdo vai aqui.
      Só carrega: scripts do próprio site e do cdnjs, estilos e fontes do próprio site, imagens do site (img/ e SVG embutido).
      Ao incluir algo de outro endereço (vídeo, mapa, contador de visitas), acrescentar o endereço na regra certa. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-xROOCx5rZbZwV7dsAmJ78ZihaFGhjCBKUQeTyrUUys8=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-uWEIRd1NWmuLn5g3AfLDBCrKHMBReVJntw98Ai14mlU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-oLs5QyuztLIWjhyLdDR+5f9y4S3p4ZqtCipRoJ25sXE=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-uWEIRd1NWmuLn5g3AfLDBCrKHMBReVJntw98Ai14mlU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DM Natação | Escola de natação em Palmas (TO)</title>
 <!-- 18/11/2026 (item c, domínio): endereço oficial e etiquetas de compartilhamento (Google, WhatsApp). Só texto, sem script: a CSP não muda. -->
@@ -1794,7 +1794,7 @@ html[data-theme="dark"] .priv-doc a{color:var(--turq);}
 </svg>
 <header class="topnav">
   <div class="topnav-inner">
-    <a href="#/" class="logo-mini"><img src="img/logo.webp" alt="DM Natação"></a>
+    <a href="#/" class="logo-mini"><img src="img/logo.webp" alt="DM Natação" width="131" height="131"></a>
     <a href="#/" class="brandname"><b class="bn-marca">DM <span>Natação</span></b><b class="bn-ic" id="bn-ic" aria-hidden="true"></b><b class="bn-aba" id="bn-aba" aria-hidden="true"></b></a>
     <nav class="navlinks" id="navlinks">
       <a class="navlink" data-route="/" href="#/">Home</a>
@@ -1871,19 +1871,19 @@ const eh50 = r => P50.has([r.atleta,r.distancia,r.estilo,r.tempo].join('|'));
 const selo50 = r => eh50(r) ? '<span class="selo50" title="Tempo nadado em piscina de 50 m">50 m</span>' : '';
 /* 05/11/2026: patrocinadores (8 desde 25/11; 'cheio' = imagem quadrada preenchendo o cartao) (6 com o mesmo destaque, sem link por enquanto). Logos em img/patrocinadores/ (webp). fundo = cor do cartao */
 const PATROCINADORES = [
-  {nome:'Dale Carnegie Tocantins', img:'img/patrocinadores/dale-carnegie.webp', fundo:'claro'},
-  {nome:'Lads Design', img:'img/patrocinadores/lads-design.webp', fundo:'claro'},
-  {nome:'Pousada Caf\u00e9 na Mata', img:'img/patrocinadores/pousada-cafe-na-mata.webp', fundo:'escuro'},
-  {nome:'Civil Work Engenharia', img:'img/patrocinadores/civil-work-engenharia.webp', fundo:'claro'},
-  {nome:'PMW SUP', img:'img/patrocinadores/pmw-sup.webp', fundo:'claro'},
-{nome:'Tania Felix Nutri\u00e7\u00e3o e Esporte', img:'img/patrocinadores/tania-felix-nutricao.webp', fundo:'claro'},
-  {nome:'Emporium Piscinas', img:'img/patrocinadores/emporium-piscinas.webp', fundo:'escuro'},
-  {nome:'Kampai', img:'img/patrocinadores/kampai.webp', fundo:'cheio'},
+  {nome:'Dale Carnegie Tocantins', img:'img/patrocinadores/dale-carnegie.webp', w:640, h:371, fundo:'claro'},
+  {nome:'Lads Design', img:'img/patrocinadores/lads-design.webp', w:640, h:232, fundo:'claro'},
+  {nome:'Pousada Caf\u00e9 na Mata', img:'img/patrocinadores/pousada-cafe-na-mata.webp', w:640, h:494, fundo:'escuro'},
+  {nome:'Civil Work Engenharia', img:'img/patrocinadores/civil-work-engenharia.webp', w:640, h:503, fundo:'claro'},
+  {nome:'PMW SUP', img:'img/patrocinadores/pmw-sup.webp', w:640, h:640, fundo:'claro'},
+{nome:'Tania Felix Nutri\u00e7\u00e3o e Esporte', img:'img/patrocinadores/tania-felix-nutricao.webp', w:640, h:318, fundo:'claro'},
+  {nome:'Emporium Piscinas', img:'img/patrocinadores/emporium-piscinas.webp', w:640, h:496, fundo:'escuro'},
+  {nome:'Kampai', img:'img/patrocinadores/kampai.webp', w:640, h:640, fundo:'cheio'},
 ];
 function patrocinadoresHTML(titulo, sub){
   return `<div role="heading" aria-level="2" class="section-title"><span class="bar"></span>${titulo}</div>
     <div class="section-sub">${sub}</div>
-    <div class="patro-grid">${PATROCINADORES.map(p=>`<figure class="patro ${p.fundo}"><img src="${p.img}" alt="${p.nome}" loading="lazy" decoding="async"></figure>`).join('')}</div>`;
+    <div class="patro-grid">${PATROCINADORES.map(p=>`<figure class="patro ${p.fundo}"><img src="${p.img}" alt="${p.nome}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async"></figure>`).join('')}</div>`;
 }
 const CAT_ORDER = ["MIRIM 1","MIRIM 2","PETIZ 1","PETIZ 2","INFANTIL 1","INFANTIL 2","JUVENIL 1","JUVENIL 2","JUNIOR 1","JUNIOR 2","SENIOR"];
 function catRank(c){ const i = CAT_ORDER.indexOf((c||"").toUpperCase()); return i<0?999:i; }
@@ -2344,7 +2344,7 @@ function viewHome(){
 
     <div role="heading" aria-level="2" class="section-title"><span class="bar"></span>Professores e treinadores</div>
     <div class="staffcard staffcard-duo">
-      <img class="staffduo-photo" src="${window.__IMG_PODIUM_FULL__}" alt="Diego e Daniel Meza com um troféu no pódio do Campeonato Tocantinense de Natação, novembro de 2026">
+      <img class="staffduo-photo" src="${window.__IMG_PODIUM_FULL__}" width="800" height="885" alt="Diego e Daniel Meza com um troféu no pódio do Campeonato Tocantinense de Natação, novembro de 2026">
       <div class="staffduo-body">
         <div class="staffduo-highlights">
           <div class="staffduo-highlight">
@@ -2726,9 +2726,9 @@ function viewEquipe(){
     <div role="heading" aria-level="2" class="section-title"><span class="bar"></span>Professores e treinadores</div>
     <div class="staff-unified">
       <div class="su-photos">
-        <img class="su-diego" src="${window.__IMG_DIEGO_COMEMORA__}" alt="Diego Meza comemorando na piscina" loading="lazy">
-        <img class="su-podio" src="${window.__IMG_PODIUM__}" alt="Diego e Daniel Meza com um troféu no pódio do Campeonato Tocantinense de Natação, novembro de 2026" loading="lazy">
-        <img class="su-daniel" src="${window.__IMG_DANIEL_EQUIPE__}" alt="Daniel Meza, da equipe técnica, sorrindo à beira da piscina" loading="lazy">
+        <img class="su-diego" src="${window.__IMG_DIEGO_COMEMORA__}" width="900" height="751" alt="Diego Meza comemorando na piscina" loading="lazy">
+        <img class="su-podio" src="${window.__IMG_PODIUM__}" width="960" height="550" alt="Diego e Daniel Meza com um troféu no pódio do Campeonato Tocantinense de Natação, novembro de 2026" loading="lazy">
+        <img class="su-daniel" src="${window.__IMG_DANIEL_EQUIPE__}" width="720" height="720" alt="Daniel Meza, da equipe técnica, sorrindo à beira da piscina" loading="lazy">
       </div>
       <div class="su-body">
         <p class="bio-text"><span class="bio-col">À frente da DM Natação em Palmas-TO estão os irmãos Diego e Daniel. Diego é fundador da equipe, treinador e atleta competidor, com uma sólida trajetória na natação e vasta experiência em treinamentos e competições. Com mais de 19 anos envolvido com a natação, tem mais de 16 recordes estaduais e já representou a Seleção&nbsp;Tocantinense.</span> <span class="bio-col">Daniel é treinador, atleta e árbitro nacional de Natação em Águas Abertas, atuando no desenvolvimento técnico dos nadadores e na formação esportiva da equipe. Com experiência no ensino de alunos de todas as idades e níveis, ambos conduzem os treinamentos com dedicação, paciência e paixão pela natação, acompanhando de perto a evolução de cada atleta dentro e fora das competições.</span></p>
@@ -4098,7 +4098,7 @@ function galeriaHTML(){
     <div role="heading" aria-level="2" class="section-title"><span class="bar"></span>Siga nas redes</div>
     <div class="ig-static-row">${igCards.join('')}
       <a class="ig-card yt-card" href="${YT_URL}" target="_blank" rel="noopener">
-        <img class="ig-card-photo" src="${window.__IMG_DIEGO_COMEMORA__}" alt="Canal de Diego Meza no YouTube" style="object-position:62% 30%">
+        <img class="ig-card-photo" src="${window.__IMG_DIEGO_COMEMORA__}" width="900" height="751" alt="Canal de Diego Meza no YouTube" style="object-position:62% 30%">
         <div class="ig-card-body">
           <div class="ig-card-head">${ytIcon()}<b>@Diegonatação</b></div>
           <p>Diego Enrique Meza · canal no YouTube</p>
