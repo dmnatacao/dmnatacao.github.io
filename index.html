@@ -787,6 +787,8 @@ html[data-theme="dark"] .dn-knob s{opacity:1;transform:none;}
 .topnav-inner{gap:16px;}
 .brandname{font-size:15.5px;}
 .navlinks{justify-content:center;margin-left:0;}
+/* folga de 6px para o anel de foco não ser cortado pela rolagem; a margem negativa devolve o espaço (visual igual) */
+@media(min-width:941px){.navlinks{padding:6px;margin:-6px;}}
 .navright{margin-left:0;}
 .nav-theme-row{display:none;}
 @media(max-width:940px){
