@@ -6,7 +6,7 @@
 <!-- 25/10/2026 (segurança): o GitHub Pages não deixa configurar cabeçalhos, então a regra de conteúdo vai aqui.
      Só carrega: scripts do próprio site e do cdnjs, estilos e fontes do próprio site, imagens do site (img/ e SVG embutido).
      Ao incluir algo de outro endereço (vídeo, mapa, contador de visitas), acrescentar o endereço na regra certa. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-oLs5QyuztLIWjhyLdDR+5f9y4S3p4ZqtCipRoJ25sXE=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-uWEIRd1NWmuLn5g3AfLDBCrKHMBReVJntw98Ai14mlU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-067Yzq3Z9gQ+CNhwxqHRvh81xW5ZuD4Cbvji2ym/TWQ=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-uWEIRd1NWmuLn5g3AfLDBCrKHMBReVJntw98Ai14mlU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DM Natação | Escola de natação em Palmas (TO)</title>
 <!-- 18/11/2026 (item c, domínio): endereço oficial e etiquetas de compartilhamento (Google, WhatsApp). Só texto, sem script: a CSP não muda. -->
@@ -3205,7 +3205,7 @@ function viewAtletaDetail(slug){
           <div id="evo-style-tabs" class="evo-tabs"></div>
         </div>
         <div id="evo-sub" class="evo-sub"></div>
-        <canvas id="chart-evolucao" height="140"></canvas>
+        <canvas id="chart-evolucao" height="140" role="img" aria-label="Gráfico da evolução do tempo"></canvas>
       </div>
     </div>
 
@@ -3436,6 +3436,16 @@ function montarGraficoAtleta(slug){
   function renderChart(recolor){
     const { distancia, rows: evRows } = styleTimeSeries(name, estiloAtivo);
     if(subEl) subEl.textContent = distancia ? `${distancia}m ${estiloAtivo} — evolução cronológica` : '';
+    /* Correções A (08/12/2026): o gráfico é desenhado em canvas, que o leitor de tela não lê; esta frase resume o mesmo dado */
+    if(evRows.length){
+      const pri = evRows[0], ult = evRows[evRows.length-1];
+      const mel = evRows.reduce((a,r)=>timeToSec(r.tempo) < timeToSec(a.tempo) ? r : a);
+      const anos = anoOf(pri.data) === anoOf(ult.data) ? `em ${anoOf(pri.data)}` : `de ${anoOf(pri.data)} a ${anoOf(ult.data)}`;
+      const base = `Gráfico da evolução do tempo nos ${distancia}m ${estiloAtivo}: `;
+      canvas.setAttribute('aria-label', evRows.length === 1
+        ? base + `1 prova, tempo ${fmtTempo(pri.tempo)} em ${pri.data}.`
+        : base + `${evRows.length} provas ${anos}. Primeiro tempo ${fmtTempo(pri.tempo)} em ${pri.data}; último ${fmtTempo(ult.tempo)} em ${ult.data}; melhor ${fmtTempo(mel.tempo)} em ${mel.data}.`);
+    }
 
     const css = getComputedStyle(document.documentElement);
     const turq = css.getPropertyValue('--turq').trim();
