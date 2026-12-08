@@ -6,7 +6,7 @@
 <!-- 25/10/2026 (segurança): o GitHub Pages não deixa configurar cabeçalhos, então a regra de conteúdo vai aqui.
      Só carrega: scripts do próprio site e do cdnjs, estilos e fontes do próprio site, imagens do site (img/ e SVG embutido).
      Ao incluir algo de outro endereço (vídeo, mapa, contador de visitas), acrescentar o endereço na regra certa. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-xROOCx5rZbZwV7dsAmJ78ZihaFGhjCBKUQeTyrUUys8=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-siPcLIe5mjA+zhh0NoY6q3JXUG5b3TALK3yDdseIhDU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-xROOCx5rZbZwV7dsAmJ78ZihaFGhjCBKUQeTyrUUys8=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-uWEIRd1NWmuLn5g3AfLDBCrKHMBReVJntw98Ai14mlU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DM Natação | Escola de natação em Palmas (TO)</title>
 <!-- 18/11/2026 (item c, domínio): endereço oficial e etiquetas de compartilhamento (Google, WhatsApp). Só texto, sem script: a CSP não muda. -->
@@ -160,6 +160,8 @@
   /* Paleta da bandeira DM (piloto v1, 23/10/2026): marinho #0B2A66 · royal #1A52BE · azul vivo #157FF4 · água #3FA3FF */
   --navy:#0B2A66; --navy-deep:#061A45; --navy-light:#1A52BE;
   --turq:#3FA3FF; --turq-dark:#1A52BE; --turq-tint:#E8F2FF;
+  /* 08/12/2026 (correções A): anel de foco do teclado; o turquesa media ~2,5:1 no fundo claro (mínimo 3:1). Royal = 7,0:1 no branco */
+  --foco:#1A52BE;
   --white:#FFFFFF; --gray-lt:#F2F6FC; --gray-mid:#E2EAF6; --gray-brd:#D6E1F0;
   --text:#0A1A3A; --muted:#56688A;
   --abyss:#061433; --royal:#1A52BE; --azure:#157FF4;
@@ -176,6 +178,7 @@
 html[data-theme="dark"]{
   --navy:#0B2A66; --navy-deep:#030A1F; --navy-light:#1A52BE;
   --turq:#4FAEFF; --turq-dark:#6BB8FF; --turq-tint:#0C2246;
+  --foco:#4FAEFF;
   --white:#0B1A38; --gray-lt:#061433; --gray-mid:#13274D; --gray-brd:#1B3260;
   --text:#EAF2FF; --muted:#93A8C9;
   --gold:#FFD966; --gold-bg:#2A2308; --gold-brd:#4A3D10;
@@ -336,7 +339,7 @@ html .recordpill.rp-bronze{background:var(--bronze-bg);color:var(--bronze-txt);b
 .field input[type=text],.field select{
   background:var(--gray-lt);border:1px solid var(--gray-brd);color:var(--text);
   border-radius:9px;padding:10px 12px;font-size:13.5px;font-family:inherit;}
-.field input[type=text]:focus,.field select:focus{outline:none;border-color:var(--turq);}
+.field input[type=text]:focus,.field select:focus{outline:none;border-color:var(--foco);}
 .field.grow{flex:2;min-width:200px;}
 .togglewrap{display:flex;align-items:center;gap:8px;padding:10px 4px;}
 .togglewrap input{accent-color:var(--gold);width:16px;height:16px;}
@@ -569,7 +572,7 @@ html[data-theme="dark"] th.sortable-th.sort-desc::after{color:var(--turq);}
 .staffduo-mais{align-self:flex-start;display:inline-block;background:var(--navy);color:#fff;padding:10px 18px;
   border-radius:20px;font-size:13px;font-weight:700;text-decoration:none;transition:background .15s;}
 .staffduo-mais:hover{background:var(--navy-light);}
-.staffduo-mais:focus-visible{outline:2px solid var(--turq);outline-offset:3px;}
+.staffduo-mais:focus-visible{outline:2px solid var(--foco);outline-offset:3px;}
 html[data-theme="dark"] .staffduo-mais{background:var(--royal);}
 html[data-theme="dark"] .staffduo-mais:hover{background:#2A66D6;}
 .prof-mais{display:inline-block;margin-top:20px;}
@@ -668,7 +671,7 @@ html[data-theme="dark"] .dest-col{border-color:rgba(var(--sx-rgb),.32);backgroun
 .ig-static-row .ig-card:hover{transform:none;translate:0 -2px;border-color:transparent;box-shadow:0 0 0 1px rgba(var(--cor),.35),0 0 26px -4px rgba(var(--cor),calc(var(--glow) + .16)),var(--shadow-lg);}
 .ig-static-row .ig-card:hover::before{opacity:1;}
 .ig-static-row .ig-card:hover .ig-card-cta{translate:3px 0;}
-.ig-static-row .ig-card:focus-visible{outline:2px solid var(--turq);outline-offset:3px;}
+.ig-static-row .ig-card:focus-visible{outline:2px solid var(--foco);outline-offset:3px;}
 .ig-static-row .ig-card-body{flex:1;}
 .ig-static-row .ig-card-body p{white-space:normal;font-size:12.5px;line-height:1.4;}
 .ig-card-cta{display:inline-block;transition:translate .2s ease;}
@@ -691,7 +694,7 @@ html[data-theme="dark"] .ig-card-cta{color:var(--turq);}
   background:linear-gradient(180deg,#6CCBF2 0%,#B9E8FA 100%);
   box-shadow:inset 0 2px 6px rgba(0,0,0,.28),inset 0 -1px 0 rgba(255,255,255,.35),0 0 0 1px rgba(255,255,255,.16);
   -webkit-tap-highlight-color:transparent;isolation:isolate;}
-.dn:focus-visible{outline:2px solid var(--turq);outline-offset:3px;}
+.dn:focus-visible{outline:2px solid var(--foco);outline-offset:3px;}
 .dn-sky-night{position:absolute;inset:0;background:linear-gradient(180deg,#081634 0%,#1F2C66 100%);opacity:0;transition:opacity .7s ease;z-index:0;}
 .dn-stars{position:absolute;inset:0;z-index:1;opacity:0;transform:translateY(6px);transition:opacity .6s ease .15s,transform .7s ease .1s;}
 .dn-stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 3px #fff;animation:dnTw 2.6s ease-in-out infinite;}
@@ -762,7 +765,13 @@ html[data-theme="dark"] .dn-knob s{opacity:1;transform:none;}
 /* ============ PILOTO v1 (23/10/2026) — identidade da bandeira + piscina olímpica ============ */
 .btn-primary{background:var(--turq);color:#061433;box-shadow:0 6px 18px rgba(63,163,255,.28);transition:translate .2s ease,box-shadow .2s ease;}
 .btn-primary:hover{translate:0 -1px;box-shadow:0 10px 24px rgba(63,163,255,.4);}
-.btn:focus-visible,.navlink:focus-visible{outline:2px solid var(--turq);outline-offset:3px;}
+.btn:focus-visible,.navlink:focus-visible{outline:2px solid var(--foco);outline-offset:3px;}
+/* 08/12/2026 (correções A): anel de foco igual no site todo, também onde não havia regra própria (antes ficava o do navegador) */
+:where(a[href],button,summary,[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid var(--foco);outline-offset:2px;}
+/* Menu e abertura da Home têm fundo azul-escuro nos dois modos: anel branco (7 a 13:1) */
+.topnav a:focus-visible,.topnav button:focus-visible,.dm-hero a:focus-visible,.dm-hero button:focus-visible{outline-color:#fff;}
+/* Cantos arredondados no anel dos links sem fundo (antes vinham do anel do navegador; pedido do João 08/12) */
+.rowlink:focus-visible,.brandname:focus-visible,.hc-faixa:focus-visible,.prof-cv:focus-visible,a:not([class]):focus-visible{border-radius:4px;}
 .statcard .stat-num{color:var(--royal);}
 
 /* Seções: título em serifa (como o "DM" da bandeira) */
@@ -943,7 +952,7 @@ html[data-theme="dark"] .pagehead h1,html[data-theme="dark"] .profile-info h1{ba
   background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2244%22%20height%3D%2216%22%20viewBox%3D%220%200%2044%2016%22%3E%3Cpath%20d%3D%22M0%205C5.5%201%2011%201%2016.5%205S27.5%209%2033%205%2038.5%201%2044%205V16H0Z%22%20fill%3D%22%233FA3FF%22%20fill-opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M0%205C5.5%201%2011%201%2016.5%205S27.5%209%2033%205%2038.5%201%2044%205%22%20fill%3D%22none%22%20stroke%3D%22%23BFE1FF%22%20stroke-opacity%3D%22.8%22%20stroke-width%3D%221.2%22%2F%3E%3C%2Fsvg%3E") 0 0/44px 16px repeat-x;animation:vt-agua 4s linear infinite;}
 @keyframes vt-agua{to{background-position:44px 0;}}
 .vt-topo svg{width:20px;height:20px;margin-top:-4px;transition:transform .2s ease;}
-.vt-topo:focus-visible{outline:2px solid var(--turq);outline-offset:3px;}
+.vt-topo:focus-visible{outline:2px solid var(--foco);outline-offset:3px;}
 @media (hover:hover){ .vt-topo:hover{box-shadow:0 10px 28px rgba(6,20,51,.32),0 0 24px -4px rgba(var(--neon-rgb),.8);} .vt-topo:hover svg{transform:translateY(-2px);} }
 body:has(.comp-recolher.on) .vt-topo{bottom:calc(76px + env(safe-area-inset-bottom,0px));}
 @media(min-width:941px){ .vt-topo{right:24px;bottom:24px;} }
@@ -992,7 +1001,7 @@ html[data-theme="dark"] .ph-ic{--ic-esc:#3F78DC;--ic-med:#8CC6FF;--ic-clr:#3FB6F
 
 /* v5: YouTube do Diego (Galeria e Equipe) */
 .yt-svg{color:#FF0033;flex:0 0 auto;}
-.yt-card:focus-visible{outline:2px solid var(--turq);outline-offset:3px;}
+.yt-card:focus-visible{outline:2px solid var(--foco);outline-offset:3px;}
 
 /* v5: logo oficial na abertura (DM com o D vazado e o M em ondas + NATAÇÃO; arquivo Marca/…/DM_NAT~4.PNG).
    Camadas: sombra funda (estática) · borda de luz suave (estática, no lugar do contorno branco) · corpo em azul-água com luz da água passando. */
@@ -1031,7 +1040,7 @@ html[data-theme="dark"] .hc-card{--boia-a:#2A5BA8;--boia-b:#5E8FD6;}
 .hc-vermais{margin-top:auto;align-self:center;font:600 13.5px/1 Jost,sans-serif;color:var(--royal);padding:6px 10px;border-radius:8px;transition:background .2s ease;}
 .hc-vermais::after{content:" →";}
 .hc-vermais:hover{background:var(--turq-tint);}
-.hc-vermais:focus-visible,.hc-item:focus-visible{outline:2px solid var(--azure);outline-offset:2px;}
+.hc-vermais:focus-visible,.hc-item:focus-visible{outline:2px solid var(--foco);outline-offset:2px;}
 html[data-theme="dark"] .hc-vermais{color:var(--turq);}
 /* raias deitadas: trilho claro = a raia, corda de boias entre as raias, T da parede no fim */
 .hc-raias{height:100%;display:grid;align-content:space-between;}
@@ -1215,7 +1224,7 @@ html[data-theme="dark"] .comp-insc em{color:var(--gold);}
 .year-box{background:var(--white);border:1px solid var(--gray-brd);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;}
 .year-box summary{list-style:none;display:flex;align-items:center;gap:16px;padding:18px 22px;cursor:pointer;user-select:none;}
 .year-box summary::-webkit-details-marker{display:none;}
-.year-box summary:focus-visible{outline:2px solid var(--turq);outline-offset:-2px;border-radius:18px;}
+.year-box summary:focus-visible{outline:2px solid var(--foco);outline-offset:-2px;border-radius:18px;}
 .year-num{font-family:var(--font-display);font-weight:700;font-size:30px;line-height:1;color:var(--text);}
 .year-info{color:var(--muted);font-size:13.5px;font-weight:600;}
 .year-chev{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--gray-lt);position:relative;flex:none;transition:transform .3s ease,background .2s ease;}
@@ -1246,6 +1255,11 @@ html[data-theme="dark"] .year-chev::before{border-color:var(--turq);}
 }
 
 /* ============ v4 (23/10/2026) — Contato: cartão do professor em cima + quadro da semana ============ */
+/* 08/12/2026 (correções A): "Pular para o conteúdo", 1º item do Tab; fica escondido acima da tela e só aparece com o foco do teclado */
+.pular{position:absolute;left:12px;top:-80px;z-index:200;padding:10px 16px;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(2,10,25,.35);}
+.pular:focus{top:10px;}
+.pular:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+#app[tabindex="-1"]:focus{outline:none;}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 .contato-stack{display:flex;flex-direction:column;gap:32px;}
 .contato-stack .contact-box{padding:24px;}
@@ -1312,7 +1326,7 @@ html[data-theme="dark"] .wk-grp.is-treino h3{color:var(--turq-dark);}
 .team-stats{gap:10px;margin-bottom:24px;}
 .team-stats li{font-size:14.5px;line-height:1.4;}
 .team-cv-btn{margin-top:auto;padding:10px 18px;font-size:13px;}
-.team-cv-btn:focus-visible{outline:2px solid var(--turq);outline-offset:3px;}
+.team-cv-btn:focus-visible{outline:2px solid var(--foco);outline-offset:3px;}
 html[data-theme="dark"] .team-cv-btn{background:var(--royal);}
 html[data-theme="dark"] .team-cv-btn:hover{background:#2A66D6;}
 .section-title{margin:56px 0 16px;}
@@ -1356,13 +1370,13 @@ html[data-theme="dark"] .team-cv-btn:hover{background:#2A66D6;}
 .mr-none{color:var(--muted);font-size:12.5px;}
 .eventchips{gap:6px;}
 .eventchip{font-size:11.5px;padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums;}
-.acard:focus-visible{outline:2px solid var(--turq);outline-offset:3px;}
+.acard:focus-visible{outline:2px solid var(--foco);outline-offset:3px;}
 .cards-mais{grid-column:1/-1;display:flex;justify-content:center;padding-top:8px;}
 .btn-mais{min-height:44px;padding:10px 24px;border-radius:999px;border:1.5px solid var(--royal);background:var(--white);color:var(--royal);
   font-size:14px;font-weight:600;transition:background .2s ease,color .2s ease;}
 .btn-mais span{font-weight:400;opacity:.8;}
 .btn-mais:hover{background:var(--royal);color:#fff;}
-.btn-mais:focus-visible{outline:2px solid var(--turq);outline-offset:3px;}
+.btn-mais:focus-visible{outline:2px solid var(--foco);outline-offset:3px;}
 html[data-theme="dark"] .btn-mais{border-color:var(--turq);color:var(--turq);}
 html[data-theme="dark"] .btn-mais:hover{background:var(--turq);color:#061433;}
 .caixa-detalhe{margin-top:56px;}
@@ -1380,7 +1394,7 @@ html[data-theme="dark"] .btn-mais:hover{background:var(--turq);color:#061433;}
 @media(max-width:720px){ .caixa-detalhe .year-info{display:none;} }
 .profile-top{padding-top:24px;}
 .profile-back{font-size:13.5px;min-height:32px;}
-.profile-back:focus-visible{outline:2px solid var(--turq);outline-offset:3px;border-radius:6px;}
+.profile-back:focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:6px;}
 .profile-head{gap:24px;padding:24px 0 8px;}
 .profile-avatar{width:88px;height:88px;}
 .profile-avatar span{font-family:var(--font-display);font-weight:600;font-size:28px;}
@@ -1434,11 +1448,11 @@ html[data-theme="dark"] .best-item.rec{border-color:var(--gold-brd);}
 .mm-ctl{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-bottom:16px;}
 .mm-tabs{display:flex;gap:8px;flex-wrap:wrap;}
 .mm-tab{font-size:13px;padding:8px 14px;min-height:36px;}
-.mm-tab:focus-visible,.mm-pbtn:focus-visible{outline:2px solid var(--turq);outline-offset:2px;}
+.mm-tab:focus-visible,.mm-pbtn:focus-visible{outline:2px solid var(--foco);outline-offset:2px;}
 /* E3 (07/12/2026): pílulas de Resultados = links com o visual dos botões em fila (evo-tab); quebram em 2 linhas no celular */
 .res-pilulas{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 4px;}
 .res-pilula{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;font-size:14px;text-decoration:none;}
-.res-pilula:focus-visible{outline:2px solid var(--turq);outline-offset:2px;}
+.res-pilula:focus-visible{outline:2px solid var(--foco);outline-offset:2px;}
 .section-title.res-titulo{margin:28px 0 6px;}
 .comp-destaque{margin:10px 0 2px;}
 .conq-mais{margin:18px 0 0;}
@@ -1549,7 +1563,7 @@ html[data-theme="dark"]{--pod-a:#335E97;--pod-b:#244873;--pod-c:#183356;}
 .ptot{display:inline-flex;align-items:baseline;gap:4px;padding:2px 10px;border-radius:999px;background:rgba(6,20,51,.28);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
   color:rgba(255,255,255,.88);font-size:12px;font-weight:500;letter-spacing:.04em;white-space:nowrap;font-variant-numeric:tabular-nums;}
 .ptot b{font-family:var(--font-ui);font-weight:700;font-size:14px;color:#fff;letter-spacing:0;}
-.pcol:focus-visible{outline:2px solid var(--turq);outline-offset:4px;border-radius:8px;}
+.pcol:focus-visible{outline:2px solid var(--foco);outline-offset:4px;border-radius:8px;}
 @media (hover:hover){ .pcol:hover .pmed-wrap{translate:0 -4px;} }
 @media(max-width:720px){
   .rk-podio{margin-top:24px;}
@@ -1622,7 +1636,7 @@ html[data-theme="dark"] .comp-acao{color:var(--turq);}
 .comp-acao span{display:inline-block;transition:transform .25s ease;}
 .comp-card.aberto .comp-acao span{transform:rotate(180deg);}
 @media (hover:hover){ .comp-card:hover .comp-acao{translate:3px 0;} }
-.comp-card:focus-visible{outline:2px solid var(--turq);outline-offset:3px;}
+.comp-card:focus-visible{outline:2px solid var(--foco);outline-offset:3px;}
 .year-info{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;}
 .year-meds{display:inline-flex;gap:4px 10px;}
 .year-meds .mm b{color:var(--text);}
@@ -1637,7 +1651,7 @@ html[data-theme="dark"] .comp-acao{color:var(--turq);}
 .chip-comp{margin-left:8px;display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--turq);background:var(--turq-tint);
   color:var(--text);font:inherit;font-size:12.5px;letter-spacing:0;text-transform:none;cursor:pointer;}
 .chip-comp span{font-size:11px;color:var(--muted);}
-.chip-comp:focus-visible{outline:2px solid var(--turq);outline-offset:2px;}
+.chip-comp:focus-visible{outline:2px solid var(--foco);outline-offset:2px;}
 /* neon nos cartões de competição (mesma receita dos outros cartões) */
 .comp-card{--cor:var(--neon-rgb);border-color:transparent;box-shadow:0 0 18px -6px rgba(var(--cor),var(--glow)),var(--shadow);}
 .year-grid .comp-card{box-shadow:0 0 14px -6px rgba(var(--cor),var(--glow));background:var(--white);}
@@ -1677,13 +1691,13 @@ html[data-theme="dark"] .comp-fechar button{color:var(--turq);}
 .comp-recolher.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .2s ease,transform .2s ease,visibility 0s;}
 .comp-recolher .cr-nome{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;opacity:.72;max-width:180px;}
 html[data-theme="dark"] .comp-recolher{background:var(--navy-light);}
-.comp-recolher:focus-visible,.comp-fechar button:focus-visible{outline:2px solid var(--turq);outline-offset:3px;}
+.comp-recolher:focus-visible,.comp-fechar button:focus-visible{outline:2px solid var(--foco);outline-offset:3px;}
 /* 28/10/2026: caixas recolhíveis do perfil (Histórico completo, Linha do tempo) — mesmo acabamento do cartão das Competições */
 .perfil-caixa{padding:0;border-radius:16px;}
 .pc-cab{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:16px 20px;border:0;border-radius:inherit;background:none;
   color:var(--muted);font:inherit;font-size:14px;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 .pc-resumo b{color:var(--text);font-weight:700;}
-.pc-cab:focus-visible{outline:2px solid var(--turq);outline-offset:3px;}
+.pc-cab:focus-visible{outline:2px solid var(--foco);outline-offset:3px;}
 @media (hover:hover){ .pc-cab:hover .comp-acao{translate:3px 0;} }
 .perfil-caixa.aberto .comp-acao span{transform:none;}
 .pc-corpo{margin:0 20px;padding:16px 0 20px;border-top:1px solid var(--gray-brd);}
@@ -1699,7 +1713,7 @@ html[data-theme="dark"] .comp-recolher{background:var(--navy-light);}
 footer .ft-priv{display:inline-block;padding:8px 4px;margin:-8px 0;color:var(--royal);font-weight:600;text-decoration:underline;text-decoration-color:rgba(var(--neon-rgb),.35);text-underline-offset:3px;transition:text-decoration-color .2s ease;}
 html[data-theme="dark"] footer .ft-priv{color:var(--turq);}
 @media (hover:hover){ footer .ft-priv:hover{text-decoration-color:currentColor;} }
-footer .ft-priv:focus-visible,.priv-linha a:focus-visible,.priv-doc a:focus-visible,.priv-indice button:focus-visible{outline:2px solid var(--turq);outline-offset:2px;border-radius:4px;}
+footer .ft-priv:focus-visible,.priv-linha a:focus-visible,.priv-doc a:focus-visible,.priv-indice button:focus-visible{outline:2px solid var(--foco);outline-offset:2px;border-radius:4px;}
 @media(max-width:600px){ footer .ft-sep{display:none;} footer .ft-priv{display:block;width:max-content;margin:4px auto -8px;} }
 .priv-linha{margin:0;font-size:14px;line-height:1.55;color:var(--muted);}
 .priv-linha a{color:var(--royal);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
@@ -1761,6 +1775,7 @@ html[data-theme="dark"] .priv-doc a{color:var(--turq);}
 </style>
 </head>
 <body>
+<a class="pular" id="pular" href="#app">Pular para o conteúdo</a>
 <!-- Medalhas DM mini em SVG (25/10/2026; gerador: Site/design/ferramentas/gera_medalhas_v4_2026-10-25.py). As medalhas grandes do pódio são imagens: img/medalha-ouro|prata|bronze.webp -->
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="dm-ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCEBB0"/><stop offset=".48" stop-color="#E2B13C"/><stop offset="1" stop-color="#A8761A"/></linearGradient><linearGradient id="dm-ouro-borda" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#6E4A0C"/><stop offset="1" stop-color="#E2B13C"/></linearGradient><linearGradient id="dm-prata" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".48" stop-color="#CDD4DE"/><stop offset="1" stop-color="#8E98A6"/></linearGradient><linearGradient id="dm-prata-borda" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#566070"/><stop offset="1" stop-color="#CDD4DE"/></linearGradient><linearGradient id="dm-bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8D2AE"/><stop offset=".48" stop-color="#C9813F"/><stop offset="1" stop-color="#8F4F1C"/></linearGradient><linearGradient id="dm-bronze-borda" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5A300E"/><stop offset="1" stop-color="#C9813F"/></linearGradient><linearGradient id="dm-agua" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1F86DD"/><stop offset=".5" stop-color="#2E9BF0"/><stop offset="1" stop-color="#1F86DD"/></linearGradient><linearGradient id="dm-royal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1546A8"/><stop offset=".5" stop-color="#2A66D6"/><stop offset="1" stop-color="#1546A8"/></linearGradient></defs><symbol id="mini-r3-ouro" viewBox="0 0 24 24"><polygon points="3.5,0 8.5,0 13,10 10,11" fill="url(#dm-agua)"/><polygon points="15.5,0 20.5,0 14,11 11,10" fill="url(#dm-royal)"/><circle cx="12" cy="15.6" r="7.9" fill="url(#dm-ouro)" stroke="url(#dm-ouro-borda)" stroke-width=".9"/><circle cx="12" cy="15.6" r="5.9" fill="none" stroke="url(#dm-ouro-borda)" stroke-width=".6" opacity=".8"/><text x="12" y="18.8" text-anchor="middle" font-family="Jost, sans-serif" font-size="8.8" font-weight="700" fill="#0B2A66">1</text></symbol><symbol id="mini-r3-prata" viewBox="0 0 24 24"><polygon points="3.5,0 8.5,0 13,10 10,11" fill="url(#dm-agua)"/><polygon points="15.5,0 20.5,0 14,11 11,10" fill="url(#dm-royal)"/><circle cx="12" cy="15.6" r="7.9" fill="url(#dm-prata)" stroke="url(#dm-prata-borda)" stroke-width=".9"/><circle cx="12" cy="15.6" r="5.9" fill="none" stroke="url(#dm-prata-borda)" stroke-width=".6" opacity=".8"/><text x="12" y="18.8" text-anchor="middle" font-family="Jost, sans-serif" font-size="8.8" font-weight="700" fill="#0B2A66">2</text></symbol><symbol id="mini-r3-bronze" viewBox="0 0 24 24"><polygon points="3.5,0 8.5,0 13,10 10,11" fill="url(#dm-agua)"/><polygon points="15.5,0 20.5,0 14,11 11,10" fill="url(#dm-royal)"/><circle cx="12" cy="15.6" r="7.9" fill="url(#dm-bronze)" stroke="url(#dm-bronze-borda)" stroke-width=".9"/><circle cx="12" cy="15.6" r="5.9" fill="none" stroke="url(#dm-bronze-borda)" stroke-width=".6" opacity=".8"/><text x="12" y="18.8" text-anchor="middle" font-family="Jost, sans-serif" font-size="8.8" font-weight="700" fill="#0B2A66">3</text></symbol></svg>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -4492,6 +4507,17 @@ function initPrivacidadeView(){
   links.addEventListener('click', function(e){ if(e.target.classList.contains('navlink')) setOpen(false); });
   shade.addEventListener('click', function(){ setOpen(false); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') setOpen(false); });
+})();
+/* 08/12/2026: "Pular para o conteúdo" leva o foco ao título da página sem mudar o endereço (o # do endereço é usado pelas abas) */
+(function(){
+  const p = document.getElementById('pular'); if(!p) return;
+  p.addEventListener('click', function(e){
+    e.preventDefault();
+    const app = document.getElementById('app');
+    const alvo = app.querySelector('.pagehead h1, h1') || app;
+    alvo.setAttribute('tabindex', '-1');
+    alvo.focus();
+  });
 })();
 /* Boot */
 navigate();
