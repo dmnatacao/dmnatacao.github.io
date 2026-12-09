@@ -6,7 +6,7 @@
 <!-- 25/10/2026 (segurança): o GitHub Pages não deixa configurar cabeçalhos, então a regra de conteúdo vai aqui.
      Só carrega: scripts do próprio site e do cdnjs, estilos e fontes do próprio site, imagens do site (img/ e SVG embutido).
      Ao incluir algo de outro endereço (vídeo, mapa, contador de visitas), acrescentar o endereço na regra certa. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-NRW+JTT7xflvTpV+WsMFG4tGtNIb/wez31HhlXKv47s=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-uWEIRd1NWmuLn5g3AfLDBCrKHMBReVJntw98Ai14mlU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-t/cm7Y4fQEvkpHcxlN2IbQOxQLAOVu7r0S7ve2U5ri8=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-uWEIRd1NWmuLn5g3AfLDBCrKHMBReVJntw98Ai14mlU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DM Natação | Escola de natação em Palmas (TO)</title>
 <!-- 18/11/2026 (item c, domínio): endereço oficial e etiquetas de compartilhamento (Google, WhatsApp). Só texto, sem script: a CSP não muda. -->
@@ -1982,7 +1982,8 @@ function athleteSpecialties(name){
 }
 function allCompeticoes(){ return uniqueSorted(DATA.resultados.map(r=>r.competicao)); }
 function allAnos(){ return uniqueSorted(DATA.resultados.map(r=>anoOf(r.data))); }
-function allCidades(){ return uniqueSorted(DATA.resultados.map(r=>r.cidade||'Não informada')); }
+/* 09/12/2026 (João): sem a opção "Não informada"; resultados sem cidade seguem em "Todas" */
+function allCidades(){ return uniqueSorted(DATA.resultados.map(r=>r.cidade).filter(Boolean)); }
 
 /* internal team ranking for a given event/filters -> sorted array of {atleta, tempo, tempoSec, competicao, data, it, categoria} (best time per athlete) */
 function teamRanking(f){
@@ -3050,7 +3051,7 @@ function initAtletasView(){
       if(f.estilo && r.estilo !== f.estilo) return false;
       if(f.distancia && String(r.distancia) !== String(f.distancia)) return false;
       if(f.ano && anoOf(r.data) !== f.ano) return false;
-      if(f.cidade && (r.cidade||'Não informada') !== f.cidade) return false;
+      if(f.cidade && r.cidade !== f.cidade) return false;
       if(f.competicao && r.competicao !== f.competicao) return false;
       if(f.soRecorde && !r.recorde) return false;
       return true;
