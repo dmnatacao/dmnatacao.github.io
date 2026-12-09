@@ -1324,7 +1324,8 @@ html[data-theme="dark"] .wk-grp.is-treino h3{color:var(--turq-dark);}
   .su-photos{margin-bottom:18px;}
   .su-photos img{height:230px;}
   .su-body .bio-text{max-width:none;margin-inline:0;column-count:2;column-gap:40px;font-size:14.5px;line-height:1.65;}
-  .su-body .bio-col{display:block;break-inside:avoid;text-align:justify;text-justify:inter-word;hyphens:auto;}
+  /* 09/12: deixou de ser justificado (abria buracos de até 3,2× entre palavras; &shy; não resolvia). Alinhado à esquerda: mesmas linhas, sem buraco. */
+  .su-body .bio-col{display:block;break-inside:avoid;}
 }
 .team-grid{gap:24px;margin-bottom:0;}
 .team-card{padding:24px;border-radius:18px;position:relative;overflow:hidden;}
@@ -1761,7 +1762,7 @@ html[data-theme="dark"] .priv-doc a{color:var(--turq);}
 /* Etapa D (07/12): texto corrido justificado só no computador (≥1024px); celular e tablet continuam alinhados à esquerda.
    Só a Privacidade: é o único texto longo de coluna fixa (655px). Frases de 1–2 linhas (subtítulos, Aulas) ficaram de fora porque abriam buracos (até 3× o espaço).
    Chrome no Windows quase nunca hifeniza em português, então 5 palavras da Privacidade levam &shy; (hífen invisível, só aparece se quebrar ali): espaço máximo 1,4× o normal.
-   O "Sobre a DM" já é justificado desde 05/11 (.bio-col). Abaixo de 1024px, hyphens:none ignora os &shy; (celular igual a antes). */
+   O "Sobre a DM" (.bio-col) foi justificado de 05/11 a 09/12; agora é alinhado à esquerda. Abaixo de 1024px, hyphens:none ignora os &shy; (celular igual a antes). */
 .priv-doc p,.priv-doc li{hyphens:none;-webkit-hyphens:none;}
 /* Etapa D (07/12): quebra de linha caprichada nos textos corridos (todas as telas): evita palavra sozinha na última linha sem acrescentar linhas. Navegador antigo ignora. */
 .priv-doc p,.priv-doc li,.bio-col,.res-desc,.section-sub,.dm-lead,.tl-body{text-wrap:pretty;}
