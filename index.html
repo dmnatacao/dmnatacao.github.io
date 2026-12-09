@@ -6,7 +6,7 @@
 <!-- 25/10/2026 (segurança): o GitHub Pages não deixa configurar cabeçalhos, então a regra de conteúdo vai aqui.
      Só carrega: scripts do próprio site e do cdnjs, estilos e fontes do próprio site, imagens do site (img/ e SVG embutido).
      Ao incluir algo de outro endereço (vídeo, mapa, contador de visitas), acrescentar o endereço na regra certa. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-kJvZ3+zDYcHiUjMZ1TcxezpA4LVF3rmwELLGkSs56q4=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-uWEIRd1NWmuLn5g3AfLDBCrKHMBReVJntw98Ai14mlU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-NRW+JTT7xflvTpV+WsMFG4tGtNIb/wez31HhlXKv47s=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-uWEIRd1NWmuLn5g3AfLDBCrKHMBReVJntw98Ai14mlU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DM Natação | Escola de natação em Palmas (TO)</title>
 <!-- 18/11/2026 (item c, domínio): endereço oficial e etiquetas de compartilhamento (Google, WhatsApp). Só texto, sem script: a CSP não muda. -->
@@ -4258,10 +4258,14 @@ function viewContato(){
 
 /* ============ VIEW: PRIVACIDADE (item 6, 27/10/2026) ============
    Texto = aba "Versão provisória (site)" do doc "Política de Privacidade — DM Natação", aprovado pelo João em 27/10.
-   PRIV_VIGOR: trocar para o dia em que a página for ao ar (publicação). Ao ligar o contador de visitas (item 7),
-   mudar a seção 6 ("não mede visitas") e o doc juntos. */
+   PRIV_ATUALIZADA: trocar para o dia em que a mudança for ao ar (publicação). Ao ligar o contador de visitas (item 7),
+   mudar a seção 5 ("não mede visitas") e o doc juntos. */
 route('/privacidade', viewPrivacidade);
-const PRIV_VIGOR = '16/11/2026';
+/* Versão 2 (09/12/2026, OK do João): seção 5 com a Cloudflare na frente do site todo (domínio desde 18/11)
+   e o Google (mapa e avaliações) entre os links de terceiros. Versão 1 = 16/11/2026. */
+/* 09/12/2026 (João): o selo "Versão N · em vigor desde" virou "Última atualização: <data por extenso>".
+   Ao mudar a política, trocar só esta data (e o doc, se houver). */
+const PRIV_ATUALIZADA = '9 de dezembro de 2026';
 const PRIV_WA = 'https://wa.me/5563984605895?text=' + encodeURIComponent('Olá! Quero falar sobre a Política de Privacidade do site da DM Natação.');
 const PRIV_SECOES = [
   ['Quem somos', `
@@ -4284,21 +4288,21 @@ const PRIV_SECOES = [
     <p>O site não usa cookies, não mede visitas e não mostra anúncios. Para funcionar, ele usa dois serviços externos, que podem receber o endereço IP e dados técnicos de quem visita:</p>
     <ul>
       <li><b>GitHub Pages:</b> hospedagem do site;</li>
-      <li><b>Cloudflare:</b> entrega de arquivos técnicos de funcionamento do site.</li>
+      <li><b>Cloudflare:</b> proteção e entrega do site e dos arquivos técnicos de funcionamento.</li>
     </ul>
-    <p>Os links para WhatsApp, Instagram e YouTube levam a sites de terceiros, com políticas próprias.</p>`],
+    <p>Os links para WhatsApp, Instagram, YouTube e Google (mapa e avaliações) levam a sites de terceiros, com políticas próprias.</p>`],
   ['Seus direitos', `
     <p>O atleta, ou um dos pais ou responsável se ele for menor, pode pedir para saber quais dados apa&shy;re&shy;cem, corrigir dados errados, retirar os dados do site ou retirar uma autorização que tenha dado.</p>
     <p>Peça pelo <a href="${PRIV_WA}" target="_blank" rel="noopener">WhatsApp (63) 98460-5895</a>, com o nome do atleta. Podemos pedir uma confirmação simples de quem pede, para proteger o atleta. <b>Respondemos em até 15 dias.</b> Você também pode procurar a Autoridade Nacional de Proteção de Dados (ANPD), em <a href="https://www.gov.br/anpd" target="_blank" rel="noopener">gov.br/anpd</a>.</p>`],
   ['Segurança e mudanças', `
-    <p>O site usa conexão segura (HTTPS) e só a equipe responsável altera o conteúdo. Esta política pode ser atualizada; a data da versão em vigor fica no topo da página.</p>`]
+    <p>O site usa conexão segura (HTTPS) e só a equipe responsável altera o conteúdo. Esta política pode ser atualizada; a data da última atualização fica no topo da página.</p>`]
 ];
 function viewPrivacidade(){
   return `
   <div class="wrap">
     <div class="pagehead"><h1 data-curto="Privacidade">Política de Privacidade</h1>
       <p>Como a DM Natação cuida dos dados que aparecem neste site.</p>
-      <span class="priv-versao"><b>Versão 1</b> · em vigor desde ${PRIV_VIGOR}</span>
+      <span class="priv-versao"><b>Última atualização:</b> ${PRIV_ATUALIZADA}</span>
     </div>
     <div class="priv-grid">
       <nav class="priv-indice" aria-label="Seções da política">
