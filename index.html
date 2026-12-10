@@ -6,7 +6,7 @@
 <!-- 25/10/2026 (segurança): o GitHub Pages não deixa configurar cabeçalhos, então a regra de conteúdo vai aqui.
      Só carrega: scripts do próprio site e do cdnjs, estilos e fontes do próprio site, imagens do site (img/ e SVG embutido).
      Ao incluir algo de outro endereço (vídeo, mapa, contador de visitas), acrescentar o endereço na regra certa. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-t/cm7Y4fQEvkpHcxlN2IbQOxQLAOVu7r0S7ve2U5ri8=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-uWEIRd1NWmuLn5g3AfLDBCrKHMBReVJntw98Ai14mlU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aIN+DXfIDnYrTphANXfNAiuOJogGLwDGgsQb4y+9qPI=' 'sha256-jbdKKb98PvOwfTKkZbtSc0OULj0kPBpEiY6NC85mJqc=' 'sha256-LpBZzXpNW0052cBRJV5zNMyAqZnx3HRCHrLFLJhn3KU=' 'sha256-uWEIRd1NWmuLn5g3AfLDBCrKHMBReVJntw98Ai14mlU=' 'sha256-IJK3ESw+f2f4Ir7hIJAAGKyyNeMJ/XZoek1dMMq56QE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://dmnatacao.goatcounter.com/count; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>DM Natação | Escola de natação em Palmas (TO)</title>
 <!-- 18/11/2026 (item c, domínio): endereço oficial e etiquetas de compartilhamento (Google, WhatsApp). Só texto, sem script: a CSP não muda. -->
@@ -154,6 +154,8 @@
 <!-- 10/11/2026: Chart.js (4.4.0, mesmo integrity) agora só carrega ao abrir a página de um atleta: ver carregarChartJs() -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<!-- GoatCounter (10/12/2026): contador de visitas sem cookies; script guardado no próprio site (origem, data e sha256 no registro GOATCOUNTER_COUNTJS, pasta docs do projeto) -->
+<script data-goatcounter="https://dmnatacao.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="js/count.js"></script>
 <style>
 /* ÍNDICE DO CSS (organizado em 10/11/2026; a ordem importa: as camadas de baixo sobrescrevem as de cima)
    1. Base: TOPNAV, GENERIC, HOME, FILTER BAR, CARDS, TABLE, ATHLETE PROFILE, GALLERY, CONTACT, COMPETITIONS, RECORDS,
@@ -2177,9 +2179,27 @@ function anunciaAba(key, anterior, soPilula){
   const sub = key === '/resultados' ? (RES_SUBS[resSubAtual()] || {}).nome : '';
   const nome = h1 ? (h1.getAttribute('aria-label') || h1.textContent).trim() : '';
   document.title = key === '/' || !nome ? TITULO_SITE : (sub ? sub + ' · ' : '') + nome + ' | DM Natação';
+  contaVisita();
   if(!anterior || soPilula || !h1) return;
   h1.setAttribute('tabindex', '-1');
   h1.focus({preventScroll: true});
+}
+/* GoatCounter (10/12/2026, OK do João; plano docs/PLANO_GOATCOUNTER_2026-12-09_v3.md): 1 visita por tela aberta.
+   O js/count.js vem com no_onload (na tag): quem conta é esta função, chamada em anunciaAba depois do título.
+   Perfil de atleta vai como "/#/atleta" e título genérico: nenhum nome de atleta sai do site.
+   Se o script ainda não chegou, conta a tela em que a pessoa estiver quando ele chegar. */
+let gcEsperando = false;
+function contaVisita(){
+  const rota = currentHash().split('/').filter(Boolean);
+  const perfil = rota[0] === 'atleta';
+  const dados = {path: location.pathname + '#/' + (perfil ? 'atleta' : rota.join('/')),
+                 title: perfil ? 'Perfil de atleta | DM Natação' : document.title};
+  const gc = window.goatcounter;
+  if(gc && gc.count){ gc.count(dados); return; }
+  const tag = document.querySelector('script[data-goatcounter]');
+  if(!tag || gcEsperando) return;
+  gcEsperando = true;
+  tag.addEventListener('load', ()=>{ gcEsperando = false; contaVisita(); }, {once: true});
 }
 /* v8: ícone de natação ao lado do título de cada aba */
 const ICONE_ABA = {'/quem-somos':'borboleta','/atletas':'crawl','/ranking':'podio','/resultados':'cronometro','/competicoes':'bloco','/recordes':'golfinho','/galeria':'foto','/aulas-e-contato':'apito'};
@@ -4266,14 +4286,14 @@ function viewContato(){
 
 /* ============ VIEW: PRIVACIDADE (item 6, 27/10/2026) ============
    Texto = aba "Versão provisória (site)" do doc "Política de Privacidade — DM Natação", aprovado pelo João em 27/10.
-   PRIV_ATUALIZADA: trocar para o dia em que a mudança for ao ar (publicação). Ao ligar o contador de visitas (item 7),
-   mudar a seção 5 ("não mede visitas") e o doc juntos. */
+   PRIV_ATUALIZADA: trocar para o dia em que a mudança for ao ar (publicação).
+   10/12/2026 (OK do João): seção 5 fala do GoatCounter; data trocada no dia do push. */
 route('/privacidade', viewPrivacidade);
 /* Versão 2 (09/12/2026, OK do João): seção 5 com a Cloudflare na frente do site todo (domínio desde 18/11)
    e o Google (mapa e avaliações) entre os links de terceiros. Versão 1 = 16/11/2026. */
 /* 09/12/2026 (João): o selo "Versão N · em vigor desde" virou "Última atualização: <data por extenso>".
    Ao mudar a política, trocar só esta data (e o doc, se houver). */
-const PRIV_ATUALIZADA = '9 de dezembro de 2026';
+const PRIV_ATUALIZADA = '10 de dezembro de 2026';
 const PRIV_WA = 'https://wa.me/5563984605895?text=' + encodeURIComponent('Olá! Quero falar sobre a Política de Privacidade do site da DM Natação.');
 const PRIV_SECOES = [
   ['Quem somos', `
@@ -4293,10 +4313,12 @@ const PRIV_SECOES = [
       <li>Se um dos pais ou responsável pedir, <b>retiramos os dados do atleta</b>, sem prejuízo para aulas, trei&shy;nos e&nbsp;competições.</li>
     </ul>`],
   ['Cookies e serviços externos', `
-    <p>O site não usa cookies, não mede visitas e não mostra anúncios. Para funcionar, ele usa dois serviços externos, que podem receber o endereço IP e dados técnicos de quem visita:</p>
+    <p>O site não usa cookies e não mostra anúncios. Para saber quantas pessoas visitam cada página, usamos o GoatCounter, que conta as visitas sem identificar ninguém: não guarda o endereço IP nem cria perfil de quem visita.</p>
+    <p>O site usa três serviços externos, que podem receber o endereço IP e dados técnicos de quem visita:</p>
     <ul>
       <li><b>GitHub Pages:</b> hospedagem do site;</li>
-      <li><b>Cloudflare:</b> proteção e entrega do site e dos arquivos técnicos de funcionamento.</li>
+      <li><b>Cloudflare:</b> proteção e entrega do site e dos arquivos técnicos de funcionamento;</li>
+      <li><b>GoatCounter:</b> contagem anônima de visitas.</li>
     </ul>
     <p>Os links para WhatsApp, Instagram, YouTube e Google (mapa e avaliações) levam a sites de terceiros, com políticas próprias.</p>`],
   ['Seus direitos', `
